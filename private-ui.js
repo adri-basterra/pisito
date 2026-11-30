@@ -6,19 +6,19 @@
   function clean() {
     queued = false;
     if (document.getElementById("pc-cloud-login")) return;
-    for (const footer of document.querySelectorAll("footer")) footer.remove();
+    for (const footer of document.querySelectorAll("footer")) footer.style.display = "none";
     const base = window.PISITO_BASE || "/";
     for (const link of document.querySelectorAll("a[href]")) {
       let path;
       try { path = new URL(link.href).pathname; } catch { continue; }
       if (path.startsWith(base)) path = "/" + path.slice(base.length);
-      if (hiddenRoutes.test(path) || salesText.test(link.textContent.trim())) link.remove();
+      if (hiddenRoutes.test(path) || salesText.test(link.textContent.trim())) link.style.display = "none";
     }
     for (const button of document.querySelectorAll("button")) {
-      if (salesText.test(button.textContent.trim())) button.remove();
+      if (salesText.test(button.textContent.trim())) button.style.display = "none";
     }
     for (const paragraph of document.querySelectorAll("p")) {
-      if (/¿aún no tienes plan\?/i.test(paragraph.textContent)) paragraph.remove();
+      if (/¿aún no tienes plan\?/i.test(paragraph.textContent)) paragraph.style.display = "none";
     }
   }
   function schedule() {
