@@ -1,0 +1,65 @@
+_next/static/chunks/2360-c7a0ceed1cecb743.js
+  s_da3e0507161cba::t_5929fc2f78d5c6 1
+_next/static/chunks/6783-26359d008a1d68f5.js
+  s_da3e0507161cba::t_355ca540f0fc10 1
+_next/static/chunks/8479-46bc13a0ad7981e4.js
+  s_da3e0507161cba::t_1ba12356e40c98 1
+_next/static/chunks/9708-45d264908a76b26c.js
+  s_da3e0507161cba::t_f3bbb365d07ad0 1
+_next/static/chunks/app/layout-13913993064d174a.js
+  s_da3e0507161cba::t_cdb9251672bd60 1
+_next/static/chunks/app/mi-compra/page-360036f3ba5642b6.js
+  s_da3e0507161cba::t_f9d89b66cd591c 1
+_next/static/chunks/app/page-22e4dfe45e24377b.js
+  s_da3e0507161cba::t_c962de733aac87 1
+_next/static/chunks/app/perfil/page-2613bc44a9c48899.js
+  s_da3e0507161cba::t_e0655b57cfa57b 1
+analizar.html
+  s_da3e0507161cba::t_349f736a16d41f 1
+analizar/index.html
+  s_da3e0507161cba::t_af2f7a158d9725 1
+app.html
+  s_da3e0507161cba::t_4418c94977e06b 1
+app/index.html
+  s_da3e0507161cba::t_a27de49e6cde63 1
+comparar.html
+  s_da3e0507161cba::t_0c5ef1af0532c7 1
+comparar/index.html
+  s_da3e0507161cba::t_aab4a196908b03 1
+mi-compra.html
+  s_da3e0507161cba::t_913be9855652ac 1
+mi-compra/index.html
+  s_da3e0507161cba::t_6307dbfb1b4ee8 1
+mis-pisos.html
+  s_da3e0507161cba::t_2af275025e89c7 1
+mis-pisos/index.html
+  s_da3e0507161cba::t_bbbd84bbc8f89f 1
+mis-pisos/piso/index.html
+  s_da3e0507161cba::t_6cc5d7f8b8c6ad 1
+perfil/index.html
+  s_da3e0507161cba::t_cc35e3b0d587c8 1
+piso.html
+  s_da3e0507161cba::t_bada195a9588ad 1
+presupuesto/index.html
+  s_da3e0507161cba::t_e3acc09e89d331 1
+zonas.html
+  s_da3e0507161cba::t_7dc118460aee5d 1
+zonas/index.html
+  s_da3e0507161cba::t_9d16df8bcb2e96 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3c50434fd7ca978e9f32cbc64b856bdf8e8af4ba",
+  "prompts": {},
+  "sessions": {
+    "s_da3e0507161cba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21cae-0800-71d3-9671-4d19cd76d4e0",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Adriana <adrianabru@ext.inditex.com>"
+    }
+  }
+}
