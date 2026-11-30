@@ -1,0 +1,49 @@
+analizar.html
+  s_da3e0507161cba::t_d8fc793bc4c4aa 1
+analizar/index.html
+  s_da3e0507161cba::t_9e7edcbbf569f7 1
+app.html
+  s_da3e0507161cba::t_dc9b3492abdd5d 1
+app/index.html
+  s_da3e0507161cba::t_19e2a172833fd0 1
+comparar.html
+  s_da3e0507161cba::t_c481cad75e875b 1
+comparar/index.html
+  s_da3e0507161cba::t_8717a6380deda3 1
+mi-compra.html
+  s_da3e0507161cba::t_80a4c89d4feda6 1
+mi-compra/index.html
+  s_da3e0507161cba::t_32624511625625 1
+mis-pisos.html
+  s_da3e0507161cba::t_664910f2f88ff8 1
+mis-pisos/index.html
+  s_da3e0507161cba::t_60c2a1b26528c5 1
+mis-pisos/piso/index.html
+  s_da3e0507161cba::t_68b10027283f4a 1
+perfil/index.html
+  s_da3e0507161cba::t_0cc0d040f59dc0 1
+piso.html
+  s_da3e0507161cba::t_5d2ced7a686621 1
+presupuesto/index.html
+  s_da3e0507161cba::t_ab3779324719d5 1
+zonas.html
+  s_da3e0507161cba::t_bdd6fa5f030414 1
+zonas/index.html
+  s_da3e0507161cba::t_7f6efaba6d9da3 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f40d198da44c05b99190bf6708e0c6810ee0e007",
+  "prompts": {},
+  "sessions": {
+    "s_da3e0507161cba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21cae-0800-71d3-9671-4d19cd76d4e0",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Adriana <adrianabru@ext.inditex.com>"
+    }
+  }
+}
