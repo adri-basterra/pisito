@@ -46,7 +46,14 @@
     if (token) headers.Authorization = `Bearer ${token}`;
     const result = await nativeFetch(api + path, { ...options, headers });
     const value = await result.json().catch(() => null);
-    if (!result.ok) throw new Error(value?.error_description || value?.message || value?.error || `HTTP ${result.status}`);
+    if (!result.ok) {
+      const reason = value?.error_code === "invalid_credentials"
+        ? "Email o contraseña incorrectos."
+        : value?.error_code === "email_not_confirmed"
+          ? "Confirma tu email antes de entrar."
+          : value?.error_description || value?.message || value?.msg || value?.error || `HTTP ${result.status}`;
+      throw new Error(reason);
+    }
     return value;
   }
   async function verify() {
