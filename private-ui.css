@@ -1,6 +1,13 @@
 /* Private workspace: hide unused sales and editorial navigation without
    changing React-owned DOM nodes. */
 footer,
+.announce,
+.header,
+.mobile-menu,
+.pf-help,
+.ia,
+.pc-share-partner,
+#faq,
 .app-top-perfil[aria-label="Entrar"],
 a[href*="/academia"],
 a[href*="/precios"],
@@ -12,4 +19,16 @@ a[href*="/pisos-baratos"],
 a[href*="/comprar-piso"],
 a[href*="/perfil/suscripcion"] {
   display: none !important;
+}
+
+.app-top-in { gap: 16px; }
+.app-top .logo { display: inline-flex; align-items: center; min-width: 0; }
+.app-top .logo-svg { display: block; width: min(190px, 48vw); max-height: 46px; }
+.piso-card { align-content: start; }
+.piso-card .mp-comp { align-self: start; min-height: 44px; height: 44px; }
+.app-nav-item[aria-current="page"] { color: var(--brand); font-weight: 750; }
+.app-nav-item[aria-current="page"] .app-nav-ic { background: var(--brand-soft); }
+
+@media (max-width: 899px) {
+  .app-nav-inner { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
