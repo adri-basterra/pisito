@@ -1,0 +1,15 @@
+/* Private workspace: hide unused sales and editorial navigation without
+   changing React-owned DOM nodes. */
+footer,
+.app-top-perfil[aria-label="Entrar"],
+a[href*="/academia"],
+a[href*="/precios"],
+a[href*="/blog"],
+a[href*="/legal"],
+a[href*="/herramientas"],
+a[href*="/asesor-compra-vivienda"],
+a[href*="/pisos-baratos"],
+a[href*="/comprar-piso"],
+a[href*="/perfil/suscripcion"] {
+  display: none !important;
+}
