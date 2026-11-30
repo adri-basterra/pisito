@@ -1,6 +1,6 @@
 /* Keep the private workspace focused on the tools used by its owner. */
 (() => {
-  const hiddenRoutes = /^\/(?:academia|precios|blog|legal|herramientas|asesor-compra-vivienda|pisos-baratos|comprar-piso|itp|esta-caro-el-piso|cuanto-ofrecer-por-un-piso|analizar-anuncio-idealista)(?:\/|$)/;
+  const hiddenRoutes = /^\/(?:academia|precios|blog|legal|herramientas|asesor-compra-vivienda|pisos-baratos|comprar-piso|itp|esta-caro-el-piso|cuanto-ofrecer-por-un-piso|analizar-anuncio-idealista|perfil\/suscripcion)(?:\/|$)/;
   const salesText = /^(?:entrar|registrarse|suscribirse|ver planes|cambiar plan|probar gratis|comprar acceso)$/i;
   let queued = false;
   function clean() {
@@ -16,6 +16,9 @@
     }
     for (const button of document.querySelectorAll("button")) {
       if (salesText.test(button.textContent.trim())) button.remove();
+    }
+    for (const paragraph of document.querySelectorAll("p")) {
+      if (/¿aún no tienes plan\?/i.test(paragraph.textContent)) paragraph.remove();
     }
   }
   function schedule() {
