@@ -1549,6 +1549,7 @@
                 }
               : {}),
             ...e,
+            piso: { ...e.piso, foto: e.piso.foto || t?.piso?.foto || null },
             id: t?.id ?? a ?? Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
             clave: r,
             fecha: new Date().toISOString(),

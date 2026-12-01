@@ -76,6 +76,28 @@
     }
     return value;
   }
+  async function cleanOrphanPhotos(data, stateUpdatedAt, photos) {
+    if (!Array.isArray(data.pisos)) return;
+    const stateTime = Date.parse(stateUpdatedAt);
+    if (!Number.isFinite(stateTime)) return;
+    const propertyIds = new Set(data.pisos.map((property) => property.id));
+    const orphans = photos.filter((photo) => {
+      const photoTime = Date.parse(photo.updated_at);
+      return (
+        !propertyIds.has(photo.property_id) &&
+        Number.isFinite(photoTime) &&
+        stateTime - photoTime > 5000
+      );
+    });
+    await Promise.allSettled(
+      orphans.map((photo) =>
+        call(
+          `/rest/v1/app_photos?owner_id=eq.${session.user.id}&property_id=eq.${encodeURIComponent(photo.property_id)}`,
+          { method: 'DELETE' },
+        ),
+      ),
+    );
+  }
   async function verify() {
     if (!session?.refresh_token) return false;
     if (!session.expires_at || Date.now() / 1000 > session.expires_at - 60) {
@@ -259,11 +281,16 @@
       }
       if (parsed.pathname === '/api/datos') {
         if (method === 'GET') {
-          const rows = await call(`/rest/v1/app_state?owner_id=eq.${session.user.id}&select=data`);
+          const rows = await call(
+            `/rest/v1/app_state?owner_id=eq.${session.user.id}&select=data,updated_at`,
+          );
           const data = rows[0]?.data || empty;
           const photos = await call(
-            `/rest/v1/app_photos?owner_id=eq.${session.user.id}&select=property_id,data_url`,
+            `/rest/v1/app_photos?owner_id=eq.${session.user.id}&select=property_id,data_url,updated_at`,
           );
+          // A missing property may still be saving in another tab. Only remove
+          // photos older than the committed state by more than five seconds.
+          if (rows.length) await cleanOrphanPhotos(data, rows[0].updated_at, photos);
           const byId = new Map(photos.map((photo) => [photo.property_id, photo.data_url]));
           return response({
             ...data,
