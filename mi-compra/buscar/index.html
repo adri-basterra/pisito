@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head><script>window.PISITO_BASE='/pisito/'</script><script src="/pisito/pages-router.js?v=dca402c54a"></script><link rel="icon" href="/pisito/favicon.svg"><link rel="stylesheet" href="/pisito/private-ui.css?v=dadf82b53f"><script src="/pisito/cloud-config.js?v=06b53ed1be"></script><script src="/pisito/cloud-adapter.js?v=e8829143bd"></script><script src="/pisito/listing-url.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso</title>
+  <style>
+    :root{font-family:Inter,system-ui,sans-serif;color:#14251e;background:#f4f5f4}
+    *{box-sizing:border-box}body{margin:0}a{color:#075b45}
+    .top{background:#fff;border-bottom:1px solid #dfe5e0}
+    .wrap{width:min(920px,calc(100% - 32px));margin:auto}
+    .top .wrap{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-size:22px;font-weight:800;text-decoration:none;color:#073f32}
+    nav{display:flex;gap:20px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:650;color:#435249}
+    main{padding:32px 0 64px}.back{font-size:14px;text-decoration:none;font-weight:650}
+    h1{font-size:clamp(28px,5vw,40px);margin:18px 0 8px;letter-spacing:-.03em}
+    .intro{color:#536157;line-height:1.55;margin:0 0 24px}
+    .card{background:#fff;border:1px solid #dce5df;border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 3px 14px #17372b0a}
+    h2{font-size:20px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    label{display:block;font-weight:650;font-size:14px;color:#243b2f}
+    input,textarea{display:block;width:100%;margin-top:7px;border:1px solid #c9d4cd;border-radius:9px;padding:11px 12px;font:inherit;color:#14251e;background:#fff}
+    textarea{min-height:86px;resize:vertical}.full{grid-column:1/-1}
+    .hint{font-size:13px;font-weight:400;color:#647269;margin:5px 0 0}
+    ol{line-height:1.6;padding-left:22px;margin:0}li{padding-left:4px;margin:9px 0}
+    button{border:0;border-radius:9px;background:#075b45;color:#fff;padding:13px 20px;font:inherit;font-weight:750;cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    #status{font-size:14px;color:#075b45}#status.error{color:#a73526}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}nav{gap:10px;font-size:14px}.card{padding:18px}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap"><a class="brand" href="/pisito/app/">Pisito</a><nav aria-label="Secciones"><a href="/pisito/mi-compra/">Mi compra</a><a href="/pisito/analizar/">Analizar</a><a href="/pisito/mis-pisos/">Mis pisos</a></nav></div></header>
+  <main class="wrap">
+    <a class="back" href="/pisito/mi-compra/">← Volver a Mi compra</a>
+    <h1>Configura tu búsqueda</h1>
+    <p class="intro">Define primero dónde y cuánto puedes comprar. Luego crea alertas con esos mismos filtros en los portales que uses.</p>
+    <form id="plan">
+      <section class="card">
+        <h2>Tu búsqueda</h2>
+        <div class="grid">
+          <label class="full">Zonas prioritarias<textarea name="zonas" placeholder="Barrios, municipios o calles que te interesan"></textarea><span class="hint">Elige pocas zonas para revisar bien cada anuncio.</span></label>
+          <label>Precio máximo (€)<input name="precioMax" type="number" min="0" step="1000" inputmode="numeric" placeholder="250000"></label>
+          <label>Superficie mínima (m²)<input name="m2Min" type="number" min="0" step="1" inputmode="numeric" placeholder="70"></label>
+          <label>Habitaciones mínimas<input name="habitacionesMin" type="number" min="0" step="1" inputmode="numeric" placeholder="2"></label>
+          <label>Presupuesto de reforma (€)<input name="reformaMax" type="number" min="0" step="1000" inputmode="numeric" placeholder="15000"></label>
+          <label class="full">Imprescindibles<textarea name="imprescindibles" placeholder="Ascensor, balcón, accesibilidad…"></textarea></label>
+          <label class="full">Concesiones aceptables<textarea name="concesiones" placeholder="Por ejemplo: planta baja si tiene luz"></textarea></label>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Activa las alertas</h2>
+        <ol>
+          <li>Dibuja cada zona en el mapa del portal y aplica los límites de precio, metros y habitaciones de arriba.</li>
+          <li>Guarda la búsqueda y activa avisos inmediatos. Repite en los portales que consultes.</li>
+          <li>Revisa las alertas cada mañana. Si un anuncio encaja, <a href="/pisito/analizar/">analízalo en Pisito</a> y guárdalo para comparar.</li>
+        </ol>
+      </section>
+      <div class="actions"><button type="submit" id="save" disabled>Guardar búsqueda</button><span id="status" role="status">Cargando…</span></div>
+    </form>
+  </main>
+  <script>
+    (async () => {
+      const form = document.getElementById('plan');
+      const save = document.getElementById('save');
+      const status = document.getElementById('status');
+      const fields = ['zonas', 'precioMax', 'm2Min', 'habitacionesMin', 'reformaMax', 'imprescindibles', 'concesiones'];
+      const message = (text, error = false) => { status.textContent = text; status.classList.toggle('error', error); };
+      try {
+        const response = await fetch('/api/datos', { cache: 'no-store' });
+        if (!response.ok) throw new Error('No se pudo cargar la búsqueda.');
+        const data = await response.json();
+        const current = data.ruta?.busqueda || {};
+        for (const field of fields) form.elements[field].value = current[field] ?? '';
+        save.disabled = false;
+        message('');
+      } catch (error) { message(error.message, true); }
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        save.disabled = true;
+        message('Guardando…');
+        try {
+          const response = await fetch('/api/datos', { cache: 'no-store' });
+          if (!response.ok) throw new Error('No se pudieron leer tus datos.');
+          const data = await response.json();
+          const busqueda = Object.fromEntries(fields.map(field => [field, form.elements[field].value.trim()]));
+          const ruta = {
+            ...(data.ruta || {}), busqueda,
+            hechos: [...new Set([...(data.ruta?.hechos || []), 'estrategia'])],
+          };
+          const t = Date.now();
+          const saved = await fetch('/api/datos', {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...data, ruta, t }),
+          });
+          if (!saved.ok) throw new Error((await saved.json().catch(() => ({}))).error || 'No se pudo guardar.');
+          localStorage.setItem('pl_ruta', JSON.stringify(ruta));
+          localStorage.setItem('pl_nube_t', String(t));
+          message('Búsqueda guardada.');
+        } catch (error) { message(error.message, true); }
+        save.disabled = false;
+      });
+    })();
+  </script>
+</body>
+</html>

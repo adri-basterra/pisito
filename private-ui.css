@@ -2,13 +2,12 @@
    changing React-owned DOM nodes. */
 footer,
 .announce,
-.header,
 .mobile-menu,
 .pf-help,
 .ia,
 .pc-share-partner,
 #faq,
-.app-top-perfil[aria-label="Entrar"],
+.app-top-perfil,
 a[href*="/academia"],
 a[href*="/precios"],
 a[href*="/blog"],
@@ -24,11 +23,30 @@ a[href*="/perfil/suscripcion"] {
 .app-top-in { gap: 16px; }
 .app-top .logo { display: inline-flex; align-items: center; min-width: 0; }
 .app-top .logo-svg { display: block; width: min(190px, 48vw); max-height: 46px; }
+.header .nav, .header .header-actions { display: none !important; }
+.header .logo-svg { display: block; width: min(190px, 48vw); max-height: 46px; }
+body:has(.app-top) .header { display: none !important; }
+body:not(:has(.app-top)) .app-nav { top: 60px; }
 .piso-card { align-content: start; }
 .piso-card .mp-comp { align-self: start; min-height: 44px; height: 44px; }
 .app-nav-item[aria-current="page"] { color: var(--brand); font-weight: 750; }
 .app-nav-item[aria-current="page"] .app-nav-ic { background: var(--brand-soft); }
 
+.saved-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(900px, calc(100vw - 32px));
+  box-shadow: 0 12px 36px #152c2330;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 10px 16px;
+}
+
 @media (max-width: 899px) {
   .app-nav-inner { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .saved-bar { bottom: calc(76px + env(safe-area-inset-bottom)); }
 }

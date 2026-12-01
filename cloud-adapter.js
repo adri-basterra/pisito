@@ -124,6 +124,38 @@
   }
   boot();
 
+  // The captured client writes to localStorage first and normally syncs after
+  // a debounce. Deleting a property navigates immediately, so that timer can
+  // be cancelled by the page unload. Flush the current state before leaving.
+  window.PISITO_FLUSH_DELETION = async id => {
+    const read = key => {
+      try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; }
+    };
+    const pisos = read("pl_pisos");
+    const data = {
+      ruta: read("pl_ruta"),
+      academia: read("pl_academia"),
+      pisos: Array.isArray(pisos) ? pisos : [],
+      t: Number(localStorage.getItem("pl_nube_t")) || Date.now(),
+    };
+    if (data.pisos.some(piso => piso.id === id)) throw new Error("El piso sigue en la lista local.");
+    const saved = await window.fetch("/api/datos", {
+      method: "PUT", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (!saved.ok) {
+      const result = await saved.json().catch(() => ({}));
+      throw new Error(result.error || `HTTP ${saved.status}`);
+    }
+    if (id && /^[A-Za-z0-9_-]{1,100}$/.test(id)) {
+      const filter = `owner_id=eq.${session.user.id}&property_id=eq.${encodeURIComponent(id)}`;
+      await Promise.allSettled([
+        call(`/rest/v1/app_photos?${filter}`, { method: "DELETE" }),
+        call(`/rest/v1/app_listing_urls?${filter}`, { method: "DELETE" }),
+      ]);
+    }
+  };
+
   window.fetch = async (input, options = {}) => {
     const url = typeof input === "string" ? input : input?.url;
     if (!url) return nativeFetch(input, options);

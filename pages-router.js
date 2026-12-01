@@ -8,12 +8,17 @@
   };
   document.addEventListener("click", event => {
     const link = event.target.closest?.("a[href]");
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
+        (link.target && link.target !== "_self")) return;
     const href = link.getAttribute("href");
-    if (!href?.startsWith("/") || href.startsWith("//") || href.startsWith(base)) return;
+    if (!href || href.startsWith("#")) return;
+    const destination = new URL(href, location.href);
+    if (destination.origin !== location.origin) return;
+    if (!destination.pathname.startsWith(base)) destination.pathname = route(destination.pathname);
+    if (destination.href === location.href) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    location.assign(route(href));
+    location.assign(destination.href);
   }, true);
   const push = history.pushState.bind(history);
   const replace = history.replaceState.bind(history);
