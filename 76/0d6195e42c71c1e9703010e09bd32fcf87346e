@@ -1,0 +1,39 @@
+academia/arras/index.html
+  s_da3e0507161cba::t_150927ea15b56b 1-2,7
+academia/cuanto-puedes-pagar/index.html
+  s_da3e0507161cba::t_6c19d419715180 1-2,7
+academia/estrategia-de-busqueda/index.html
+  s_da3e0507161cba::t_32e6d9b72a0f53 1-2,7
+academia/gastos-e-impuestos/index.html
+  s_da3e0507161cba::t_5f30e6ce79f9b7 1-2,7
+academia/hipoteca/index.html
+  s_da3e0507161cba::t_5aaf8752aa0cbe 1-2,7
+academia/la-visita/index.html
+  s_da3e0507161cba::t_d67f105c471597 1-2,7
+academia/negociar/index.html
+  s_da3e0507161cba::t_ead70af75d3943 1-2,7
+academia/papeles/index.html
+  s_da3e0507161cba::t_19b4a07c6e8bc7 1-2,7
+academia/senales-de-chollo/index.html
+  s_da3e0507161cba::t_81883700fb2690 1-2,7
+academy-lesson.css
+  s_da3e0507161cba::t_456e2567b99c9d 3,7-10,30-33
+mi-compra/buscar/index.html
+  s_da3e0507161cba::t_0e61b3ff587400 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "760d6195e42c71c1e9703010e09bd32fcf87346e",
+  "prompts": {},
+  "sessions": {
+    "s_da3e0507161cba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21cae-0800-71d3-9671-4d19cd76d4e0",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Adriana <adrianabru@ext.inditex.com>"
+    }
+  }
+}
