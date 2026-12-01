@@ -1,0 +1,95 @@
+_next/static/chunks/1216-f754b3178cc05a7e.js
+  s_da3e0507161cba::t_4416d3d8c8ed9e 1
+_next/static/chunks/2360-c7a0ceed1cecb743.js
+  s_da3e0507161cba::t_c791a667568866 1
+_next/static/chunks/6783-26359d008a1d68f5.js
+  s_da3e0507161cba::t_5b4d84fe187087 1
+_next/static/chunks/8479-46bc13a0ad7981e4.js
+  s_da3e0507161cba::t_0382cd67f83420 1
+_next/static/chunks/9339-2a43685a437e567e.js
+  s_da3e0507161cba::t_7156d720c9eef8 1
+_next/static/chunks/app/academia/page-35b3aba42d84e53c.js
+  s_da3e0507161cba::t_a50614cb4e3a2a 1
+_next/static/chunks/app/analizar/page-812ea6e40b542585.js
+  s_da3e0507161cba::t_4d0ab2c5f268ba 1
+_next/static/chunks/app/app/page-193a8234c569f18e.js
+  s_da3e0507161cba::t_a1c3e7d8798ffc 1
+_next/static/chunks/app/comparar/page-efcc0fbc4202fb25.js
+  s_da3e0507161cba::t_71e2a79e9222d8 1
+_next/static/chunks/app/layout-13913993064d174a.js
+  s_da3e0507161cba::t_56b91aa688f8fb 1
+_next/static/chunks/app/mi-compra/page-360036f3ba5642b6.js
+  s_da3e0507161cba::t_4c66d7830ab2da 1
+_next/static/chunks/app/mis-pisos/page-1ed3232355dfa652.js
+  s_da3e0507161cba::t_bf71b9ad08db20 1
+_next/static/chunks/app/mis-pisos/piso/page-5ee80b2a2f8a3315.js
+  s_da3e0507161cba::t_1aac8cf09c720c 1
+_next/static/chunks/app/perfil/page-2613bc44a9c48899.js
+  s_da3e0507161cba::t_6f09b0d3575be2 1
+_next/static/chunks/app/presupuesto/page-41d838cc24f11450.js
+  s_da3e0507161cba::t_f9d8e8f52d693c 1
+_next/static/chunks/app/zonas/page-f4fda662a6228924.js
+  s_da3e0507161cba::t_3ff7a7d7055991 1
+academia.html
+  s_da3e0507161cba::t_8297ba9af0464d 1
+academia/index.html
+  s_da3e0507161cba::t_185b30dbc46cdf 1
+analizar.html
+  s_da3e0507161cba::t_199b8b684fb3b7 1
+analizar/index.html
+  s_da3e0507161cba::t_2b848f9227fc3d 1
+app.html
+  s_da3e0507161cba::t_a5a1a8370c6226 1
+app/index.html
+  s_da3e0507161cba::t_2bd9696d1f1fc5 1
+comparar.html
+  s_da3e0507161cba::t_abcfce16697736 1
+comparar/index.html
+  s_da3e0507161cba::t_fbea9ca84c8d1c 1
+guia-oportunidades/index.html
+  s_da3e0507161cba::t_ffeed95ba3d0a5 1
+mi-compra.html
+  s_da3e0507161cba::t_af4b2c4f1c6247 1
+mi-compra/arras/index.html
+  s_da3e0507161cba::t_335962c7225b81 1
+mi-compra/hipoteca/index.html
+  s_da3e0507161cba::t_f442d33381cfa4 1
+mi-compra/index.html
+  s_da3e0507161cba::t_92d98fec2fea9a 1
+mis-pisos.html
+  s_da3e0507161cba::t_951ca47a6b2842 1
+mis-pisos/index.html
+  s_da3e0507161cba::t_467f3bc607178a 1
+mis-pisos/piso/index.html
+  s_da3e0507161cba::t_39b6c40971a3c9 1
+perfil/index.html
+  s_da3e0507161cba::t_be0c9b0e95eb6c 1
+piso.html
+  s_da3e0507161cba::t_0403c64305a711 1
+precios/index.html
+  s_da3e0507161cba::t_672f10eefd0e55 1
+presupuesto/index.html
+  s_da3e0507161cba::t_596b9deb0e224e 1
+private-ui.css
+  s_da3e0507161cba::t_f2515fe5809d00 12
+zonas.html
+  s_da3e0507161cba::t_825a8cad9088d6 1
+zonas/index.html
+  s_da3e0507161cba::t_048dde009dda82 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a7190ff3453ff8ee0b2c69ac16ac2a24083c80f4",
+  "prompts": {},
+  "sessions": {
+    "s_da3e0507161cba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21cae-0800-71d3-9671-4d19cd76d4e0",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Adriana <adrianabru@ext.inditex.com>"
+    }
+  }
+}
