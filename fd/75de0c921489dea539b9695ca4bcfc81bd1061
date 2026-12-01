@@ -1,0 +1,75 @@
+404.html
+  s_da3e0507161cba::t_3a18b30c91e1e2 1
+_next/static/chunks/app/analizar/page-812ea6e40b542585.js
+  s_da3e0507161cba::t_e5eff7599514c3 1
+_next/static/chunks/app/comparar/page-efcc0fbc4202fb25.js
+  s_da3e0507161cba::t_a53780caec679b 1
+_next/static/chunks/app/layout-13913993064d174a.js
+  s_da3e0507161cba::t_985597cc024473 1
+_next/static/chunks/app/mis-pisos/page-1ed3232355dfa652.js
+  s_da3e0507161cba::t_07cc655903d7b9 17
+_next/static/chunks/app/mis-pisos/piso/page-5ee80b2a2f8a3315.js
+  s_da3e0507161cba::t_1165eb0dd95eb6 1
+analizar.html
+  s_da3e0507161cba::t_6d47fceda9da8a 1
+analizar/index.html
+  s_da3e0507161cba::t_abdbe09154a8a0 1
+app.html
+  s_da3e0507161cba::t_8edd4f934cdb3b 1
+app/index.html
+  s_da3e0507161cba::t_92c75240b7d71d 1
+cloud-adapter.js
+  s_da3e0507161cba::t_aadecfd9b19145 127-158
+comparar.html
+  s_da3e0507161cba::t_e3df072ce5fc5c 1
+comparar/index.html
+  s_da3e0507161cba::t_3e23238e4289d7 1
+importar.html
+  s_da3e0507161cba::t_8fad1dbfe98e2c 1
+importar/index.html
+  s_da3e0507161cba::t_cf01aeac1c6725 1
+index.html
+  s_da3e0507161cba::t_dbe25874d1880f 1
+mi-compra.html
+  s_da3e0507161cba::t_65c188c05b6fee 1
+mi-compra/buscar/index.html
+  s_da3e0507161cba::t_180c60b4d6257d 1-105
+mi-compra/index.html
+  s_da3e0507161cba::t_fdbc823c9d82f4 1
+mis-pisos.html
+  s_da3e0507161cba::t_0e00b54b11ce30 1
+mis-pisos/index.html
+  s_da3e0507161cba::t_751537e6211674 1
+mis-pisos/piso/index.html
+  s_da3e0507161cba::t_de33ceb2ef2cc3 1
+pages-router.js
+  s_da3e0507161cba::t_816ee6fcb8c70f 11-12,14-18,21
+perfil/index.html
+  s_da3e0507161cba::t_090792c4710e5d 1
+piso.html
+  s_da3e0507161cba::t_3716a31089c3d1 1
+presupuesto/index.html
+  s_da3e0507161cba::t_faf12223d1e014 1
+private-ui.css
+  s_da3e0507161cba::t_9e8718c36f20f0 10,26-29,35-48,51
+zonas.html
+  s_da3e0507161cba::t_e0e699c80c205b 1
+zonas/index.html
+  s_da3e0507161cba::t_e8eadd49c1616f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fd75de0c921489dea539b9695ca4bcfc81bd1061",
+  "prompts": {},
+  "sessions": {
+    "s_da3e0507161cba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21cae-0800-71d3-9671-4d19cd76d4e0",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Adriana <adrianabru@ext.inditex.com>"
+    }
+  }
+}
