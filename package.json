@@ -1,0 +1,10 @@
+{
+  "name": "pisito-workspace",
+  "private": true,
+  "scripts": {
+    "format:check": "prettier . --check"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
+  }
+}

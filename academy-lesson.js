@@ -18,11 +18,13 @@
     if (!response.ok) throw new Error('No se pudo cargar tu progreso.');
     return response.json();
   };
-  getState().then(data => {
-    read = Array.isArray(data.academia?.leidas) && data.academia.leidas.includes(id);
-    show();
-    message('');
-  }).catch(error => message(error.message, true));
+  getState()
+    .then((data) => {
+      read = Array.isArray(data.academia?.leidas) && data.academia.leidas.includes(id);
+      show();
+      message('');
+    })
+    .catch((error) => message(error.message, true));
   button.addEventListener('click', async () => {
     button.disabled = true;
     message('Guardando…');
@@ -34,7 +36,8 @@
       const academia = { ...(data.academia || {}), leidas: [...completed] };
       const t = Date.now();
       const response = await fetch('/api/datos', {
-        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, academia, t }),
       });
       if (!response.ok) {

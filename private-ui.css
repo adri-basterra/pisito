@@ -9,28 +9,60 @@ footer,
 .ac .mc-lock,
 #faq,
 .app-top-perfil,
-a[href*="/academia"],
-a[href*="/blog"],
-a[href*="/legal"],
-a[href*="/herramientas"],
-a[href*="/asesor-compra-vivienda"],
-a[href*="/pisos-baratos"],
-a[href*="/comprar-piso"],
-a[href*="/perfil/suscripcion"] {
+a[href*='/precios'],
+a[href*='/blog'],
+a[href*='/legal'],
+a[href*='/herramientas'],
+a[href*='/asesor-compra-vivienda'],
+a[href*='/pisos-baratos'],
+a[href*='/comprar-piso'],
+a[href*='/perfil/suscripcion'] {
   display: none !important;
 }
 
-.app-top-in { gap: 16px; }
-.app-top .logo { display: inline-flex; align-items: center; min-width: 0; }
-.app-top .logo-svg { display: block; width: min(190px, 48vw); max-height: 46px; }
-.header .nav, .header .header-actions { display: none !important; }
-.header .logo-svg { display: block; width: min(190px, 48vw); max-height: 46px; }
-body:has(.app-top) .header { display: none !important; }
-body:not(:has(.app-top)) .app-nav { top: 60px; }
-.piso-card { align-content: start; }
-.piso-card .mp-comp { align-self: start; min-height: 44px; height: 44px; }
-.app-nav-item[aria-current="page"] { color: var(--brand); font-weight: 750; }
-.app-nav-item[aria-current="page"] .app-nav-ic { background: var(--brand-soft); }
+.app-top-in {
+  gap: 16px;
+}
+.app-top .logo {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+.app-top .logo-svg {
+  display: block;
+  width: min(190px, 48vw);
+  max-height: 46px;
+}
+.header .nav,
+.header .header-actions {
+  display: none !important;
+}
+.header .logo-svg {
+  display: block;
+  width: min(190px, 48vw);
+  max-height: 46px;
+}
+body:has(.app-top) .header {
+  display: none !important;
+}
+body:not(:has(.app-top)) .app-nav {
+  top: 60px;
+}
+.piso-card {
+  align-content: start;
+}
+.piso-card .mp-comp {
+  align-self: start;
+  min-height: 44px;
+  height: 44px;
+}
+.app-nav-item[aria-current='page'] {
+  color: var(--brand);
+  font-weight: 750;
+}
+.app-nav-item[aria-current='page'] .app-nav-ic {
+  background: var(--brand-soft);
+}
 
 .saved-bar {
   position: fixed;
@@ -61,18 +93,39 @@ body:not(:has(.app-top)) .app-nav { top: 60px; }
     border-radius: 12px;
     touch-action: manipulation;
   }
-  .app-nav .app-nav-ic { width: 42px; height: 30px; }
-  .app-nav .app-nav-l { white-space: nowrap; }
-  .app-nav .app-nav-count { right: 0; }
-  html body:has(.app-nav) { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
-  html body:has(.app-nav):has(.saved-bar) { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
+  .app-nav .app-nav-ic {
+    width: 42px;
+    height: 30px;
+  }
+  .app-nav .app-nav-l {
+    white-space: nowrap;
+  }
+  .app-nav .app-nav-count {
+    right: 0;
+  }
+  html body:has(.app-nav) {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+  html body:has(.app-nav):has(.saved-bar) {
+    padding-bottom: calc(190px + env(safe-area-inset-bottom));
+  }
   .saved-bar,
-  body .compare-bar { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  body .compare-bar {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
 }
 
 @media (max-width: 360px) {
-  .app-nav .app-nav-l { font-size: 0.6875rem; }
-  .app-nav .app-nav-item { gap: 2px; }
-  .piso-card .piso-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .piso-card .piso-stats div:last-child { grid-column: 1 / -1; }
+  .app-nav .app-nav-l {
+    font-size: 0.6875rem;
+  }
+  .app-nav .app-nav-item {
+    gap: 2px;
+  }
+  .piso-card .piso-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .piso-card .piso-stats div:last-child {
+    grid-column: 1 / -1;
+  }
 }

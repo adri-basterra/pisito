@@ -1,7 +1,116 @@
-<!doctype html><html lang="es"><head><script>window.PISITO_BASE='/pisito/'</script><script src="/pisito/pages-router.js?v=dca402c54a"></script><link rel="icon" href="/pisito/favicon.svg"><link rel="stylesheet" href="/pisito/private-ui.css?v=7b8cc90a5d"><script src="/pisito/cloud-config.js?v=06b53ed1be"></script><script src="/pisito/cloud-adapter.js?v=e8829143bd"></script><script src="/pisito/listing-url.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acceso</title><link rel="stylesheet" href="/pisito/academy-lesson.css?v=e122f2ff0e"></head><body>
-<header class="lesson-top"><div class="lesson-wrap"><a class="lesson-brand" href="/pisito/app/">Pisito</a></div></header><nav class="lesson-nav" aria-label="Secciones principales"><a href="/pisito/app/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a><a href="/pisito/analizar/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Analizar</a><a href="/pisito/mis-pisos/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>Mis pisos</a><a href="/pisito/academia/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Academia</a><a href="/pisito/perfil/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 1-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Perfil</a></nav>
-<main class="lesson-wrap lesson-main"><a class="lesson-back" href="/pisito/academia/">← Todas las lecciones</a><span class="lesson-kicker">Academia · 5 min</span><h1>Tu hipoteca, sin letra pequeña</h1><p class="lesson-intro">Compara ofertas por su coste total, no solo por el tipo de interés.</p><div class="lesson-key">Compara la TAE con los productos vinculados incluidos y tómate los 10 días que te da la ley.</div>
-<section class="lesson-card"><h2>Fijo, variable o mixto</h2><ul><li>Fijo: pagas siempre lo mismo. Tranquilidad.</li><li>Variable: va con el Euríbor. Puede subir o bajar.</li><li>Mixto: unos años fijo y luego variable.</li></ul></section><section class="lesson-card"><h2>Cómo comparar</h2><ul><li>Pide oferta a 2 o 3 bancos y compara la TAE, no solo el TIN.</li><li>Mira qué productos te obligan a contratar (seguros, nómina, tarjetas) y cuánto cuestan al año.</li><li>Pregunta por comisiones de amortización anticipada.</li></ul></section><section class="lesson-card"><h2>Tus derechos (Ley 5/2019)</h2><ul><li>El banco te entrega la FEIN, la oferta vinculante, con todas las condiciones.</li><li>Tienes al menos 10 días naturales para estudiarla antes de firmar.</li><li>Antes de firmar vas al notario gratis para que te explique la hipoteca y resuelva dudas.</li></ul></section><section class="lesson-card"><h2>La tasación</h2><p>El banco presta sobre el valor más bajo entre el precio y la tasación. Si tasa por debajo, la diferencia sale de tu bolsillo: por eso conviene la cláusula de tasación en las arras.</p></section>
-<div class="lesson-actions"><button class="lesson-button" id="read-toggle" type="button" data-lesson="hipoteca" disabled>Marcar como leída</button><a class="lesson-action" href="/pisito/presupuesto">Calcular mi cuota</a><span class="lesson-status" id="lesson-status" role="status">Cargando…</span></div>
-<div class="lesson-more"><a href="/pisito/academia/arras/">← Arras: firma sin perder tu señal</a><span></span></div><p class="lesson-intro" style="font-size:13px;margin-top:28px">Contenido orientativo: consulta a un profesional antes de tomar decisiones legales o financieras.</p></main>
-<script src="/pisito/academy-lesson.js?v=011e1923da"></script></body></html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <script>
+      window.PISITO_BASE = '/pisito/';
+    </script>
+    <script src="/pisito/pages-router.js?v=e54ac05fff"></script>
+    <link rel="icon" href="/pisito/favicon.svg" />
+    <link rel="stylesheet" href="/pisito/private-ui.css?v=43685a6ab3" />
+    <script src="/pisito/cloud-config.js?v=2a8763a59d"></script>
+    <script src="/pisito/cloud-adapter.js?v=80949ac5b9"></script>
+    <script src="/pisito/listing-url.js?v=d6bd53d0e3"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Acceso</title>
+    <link rel="stylesheet" href="/pisito/academy-lesson.css?v=66233880cc" />
+  </head>
+  <body>
+    <header class="lesson-top">
+      <div class="lesson-wrap"><a class="lesson-brand" href="/pisito/app/">Pisito</a></div>
+    </header>
+    <nav class="lesson-nav" aria-label="Secciones principales">
+      <a href="/pisito/app/"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg
+        >Inicio</a
+      ><a href="/pisito/analizar/"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" /></svg
+        >Analizar</a
+      ><a href="/pisito/mis-pisos/"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></svg
+        >Mis pisos</a
+      ><a href="/pisito/academia/" aria-current="page"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" /></svg
+        >Academia</a
+      ><a href="/pisito/perfil/"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 1-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg
+        >Perfil</a
+      >
+    </nav>
+    <main class="lesson-wrap lesson-main">
+      <a class="lesson-back" href="/pisito/academia/">← Todas las lecciones</a
+      ><span class="lesson-kicker">Academia · 5 min</span>
+      <h1>Tu hipoteca, sin letra pequeña</h1>
+      <p class="lesson-intro">
+        Compara ofertas por su coste total, no solo por el tipo de interés.
+      </p>
+      <div class="lesson-key">
+        Compara la TAE con los productos vinculados incluidos y tómate los 10 días que te da la ley.
+      </div>
+      <section class="lesson-card">
+        <h2>Fijo, variable o mixto</h2>
+        <ul>
+          <li>Fijo: pagas siempre lo mismo. Tranquilidad.</li>
+          <li>Variable: va con el Euríbor. Puede subir o bajar.</li>
+          <li>Mixto: unos años fijo y luego variable.</li>
+        </ul>
+      </section>
+      <section class="lesson-card">
+        <h2>Cómo comparar</h2>
+        <ul>
+          <li>Pide oferta a 2 o 3 bancos y compara la TAE, no solo el TIN.</li>
+          <li>
+            Mira qué productos te obligan a contratar (seguros, nómina, tarjetas) y cuánto cuestan
+            al año.
+          </li>
+          <li>Pregunta por comisiones de amortización anticipada.</li>
+        </ul>
+      </section>
+      <section class="lesson-card">
+        <h2>Tus derechos (Ley 5/2019)</h2>
+        <ul>
+          <li>El banco te entrega la FEIN, la oferta vinculante, con todas las condiciones.</li>
+          <li>Tienes al menos 10 días naturales para estudiarla antes de firmar.</li>
+          <li>
+            Antes de firmar vas al notario gratis para que te explique la hipoteca y resuelva dudas.
+          </li>
+        </ul>
+      </section>
+      <section class="lesson-card">
+        <h2>La tasación</h2>
+        <p>
+          El banco presta sobre el valor más bajo entre el precio y la tasación. Si tasa por debajo,
+          la diferencia sale de tu bolsillo: por eso conviene la cláusula de tasación en las arras.
+        </p>
+      </section>
+      <div class="lesson-actions">
+        <button
+          class="lesson-button"
+          id="read-toggle"
+          type="button"
+          data-lesson="hipoteca"
+          disabled
+        >
+          Marcar como leída</button
+        ><a class="lesson-action" href="/pisito/presupuesto">Calcular mi cuota</a
+        ><span class="lesson-status" id="lesson-status" role="status">Cargando…</span>
+      </div>
+      <div class="lesson-more">
+        <a href="/pisito/academia/arras/">← Arras: firma sin perder tu señal</a><span></span>
+      </div>
+      <p class="lesson-intro" style="font-size: 13px; margin-top: 28px">
+        Contenido orientativo: consulta a un profesional antes de tomar decisiones legales o
+        financieras.
+      </p>
+    </main>
+    <script src="/pisito/academy-lesson.js?v=8d2156cb43"></script>
+  </body>
+</html>
