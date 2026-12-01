@@ -6,9 +6,9 @@ footer,
 .pf-help,
 .ia,
 .pc-share-partner,
+.ac .mc-lock,
 #faq,
 .app-top-perfil,
-a[href*="/academia"],
 a[href*="/precios"],
 a[href*="/blog"],
 a[href*="/legal"],
@@ -47,6 +47,32 @@ body:not(:has(.app-top)) .app-nav { top: 60px; }
 }
 
 @media (max-width: 899px) {
-  .app-nav-inner { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .saved-bar { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .app-nav .app-nav-inner {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: min(100%, 520px);
+    margin-inline: auto;
+    padding: 4px max(8px, env(safe-area-inset-right)) 2px max(8px, env(safe-area-inset-left));
+  }
+  .app-nav .app-nav-item {
+    min-width: 0;
+    min-height: 64px;
+    padding: 6px 2px;
+    border-radius: 12px;
+    touch-action: manipulation;
+  }
+  .app-nav .app-nav-ic { width: 42px; height: 30px; }
+  .app-nav .app-nav-l { white-space: nowrap; }
+  .app-nav .app-nav-count { right: 0; }
+  html body:has(.app-nav) { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+  html body:has(.app-nav):has(.saved-bar) { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
+  .saved-bar,
+  body .compare-bar { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 360px) {
+  .app-nav .app-nav-l { font-size: 0.6875rem; }
+  .app-nav .app-nav-item { gap: 2px; }
+  .piso-card .piso-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .piso-card .piso-stats div:last-child { grid-column: 1 / -1; }
 }
