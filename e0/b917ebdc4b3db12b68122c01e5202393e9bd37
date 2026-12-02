@@ -1,0 +1,81 @@
+academia.html
+  s_da3e0507161cba::t_cb9e0467586688 1
+academia/arras/index.html
+  s_da3e0507161cba::t_ddf849d5d81ae7 12
+academia/cuanto-puedes-pagar/index.html
+  s_da3e0507161cba::t_d1be6d4009fb9a 12
+academia/estrategia-de-busqueda/index.html
+  s_da3e0507161cba::t_2192a3b650eaa7 12
+academia/gastos-e-impuestos/index.html
+  s_da3e0507161cba::t_23b1d6552e3517 12
+academia/hipoteca/index.html
+  s_da3e0507161cba::t_1e2eeaf6a33e39 12
+academia/index.html
+  s_da3e0507161cba::t_c6307950b4c0da 1
+academia/la-visita/index.html
+  s_da3e0507161cba::t_e98ca3efd00159 12
+academia/negociar/index.html
+  s_da3e0507161cba::t_025993376abec2 12
+academia/papeles/index.html
+  s_da3e0507161cba::t_dc8de4cb550da6 12
+academia/senales-de-chollo/index.html
+  s_da3e0507161cba::t_2299d9cb4a057c 12
+analizar.html
+  s_da3e0507161cba::t_ba2040c3615211 1
+analizar/index.html
+  s_da3e0507161cba::t_19e4a733a3f934 1
+app.html
+  s_da3e0507161cba::t_f349403959838f 1
+app/index.html
+  s_da3e0507161cba::t_980cf7ea9127e1 1
+comparar.html
+  s_da3e0507161cba::t_276754298dfea5 1
+comparar/index.html
+  s_da3e0507161cba::t_fd437cb426b1b6 1
+mi-compra.html
+  s_da3e0507161cba::t_bc4ec97116e186 1
+mi-compra/buscar/index.html
+  s_da3e0507161cba::t_60a93a92049347 12
+mi-compra/index.html
+  s_da3e0507161cba::t_3c5947c522281f 1
+mis-pisos.html
+  s_da3e0507161cba::t_1cd350da5299b0 1
+mis-pisos/index.html
+  s_da3e0507161cba::t_4c7e2e99ee1279 1
+mis-pisos/piso/index.html
+  s_da3e0507161cba::t_e9a6880cf30c4f 1
+perfil/index.html
+  s_da3e0507161cba::t_403e446cf196fb 1
+piso.html
+  s_da3e0507161cba::t_a50675b85b1cdb 1
+presupuesto/index.html
+  s_da3e0507161cba::t_757b89c2893ad3 1
+tests/listing-url.test.mjs
+  s_da3e0507161cba::t_4f0b341cbf86f0 1-106
+zonas.html
+  s_da3e0507161cba::t_b54fffed0bed9f 1
+zonas/index.html
+  s_da3e0507161cba::t_93e0537d289017 1
+_next/static/chunks/app/analizar/page-812ea6e40b542585.js
+  s_da3e0507161cba::t_1dd1b22493d14c 1582,1660,2409
+listing-url.js
+  s_da3e0507161cba::t_c4309e2bf760ac 36-50,57
+package.json
+  s_da3e0507161cba::t_b4d37fdabf3c15 5-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e0b917ebdc4b3db12b68122c01e5202393e9bd37",
+  "prompts": {},
+  "sessions": {
+    "s_da3e0507161cba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21cae-0800-71d3-9671-4d19cd76d4e0",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Adriana <adrianabru@ext.inditex.com>"
+    }
+  }
+}
