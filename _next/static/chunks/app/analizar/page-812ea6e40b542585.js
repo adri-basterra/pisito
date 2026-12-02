@@ -1579,6 +1579,7 @@
           [ez, eI] = (0, o.useState)(!1),
           ew = (0, o.useRef)(!1);
         function eC(e, a, s = [], r = !1, i = !1) {
+          window.PISITO_SET_ANALYSIS_SOURCE?.(a);
           let { ahorro: l, interes: o, ingresosNetos: t, perfil: c } = el();
           (eg(a),
             eN(s),
@@ -1656,6 +1657,7 @@
             if (!s?.piso.precio || M || !ew.current) return;
             let e = setTimeout(() => {
               let e = (0, W.sZ)(s, P);
+              e && window.PISITO_ATTACH_PENDING_LISTING?.(e);
               (A(!e), e && F(e));
             }, 400);
             return () => clearTimeout(e);
@@ -2404,6 +2406,7 @@
                                   onClick: function () {
                                     if (!s) return;
                                     let e = (0, W.sZ)(s, P);
+                                    e && window.PISITO_ATTACH_PENDING_LISTING?.(e);
                                     (A(!e), e && (F(e), (ew.current = !0)));
                                   },
                                   children: [

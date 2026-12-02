@@ -33,13 +33,28 @@
     else urls.delete(id);
     schedule();
   }
+  // The analysis client knows the exact property ID returned by its save
+  // action. Use that ID instead of inferring it from a later state sync: an
+  // update can reuse an existing ID, and the sync may happen after navigation.
+  window.PISITO_ATTACH_PENDING_LISTING = (id) => {
+    if (!pendingUrl || !/^[A-Za-z0-9_-]{1,100}$/.test(id || '')) return;
+    const source = pendingUrl;
+    pendingUrl = '';
+    save(id, source).catch((error) => {
+      if (!pendingUrl) pendingUrl = source;
+      console.warn('No se guardó la URL del anuncio:', error);
+    });
+  };
+  window.PISITO_SET_ANALYSIS_SOURCE = (source) => {
+    if (source !== 'enlace') pendingUrl = '';
+  };
   window.fetch = async (input, options = {}) => {
     const url = typeof input === 'string' ? input : input?.url;
     const path = url ? new URL(url, location.href).pathname : '';
     const method = (options.method || input?.method || 'GET').toUpperCase();
     if (path === '/api/leer-anuncio' && method === 'POST') {
       try {
-        pendingUrl = validUrl(JSON.parse(options.body).url) || pendingUrl;
+        pendingUrl = validUrl(JSON.parse(options.body).url);
       } catch {
         /* manual entry */
       }

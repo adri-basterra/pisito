@@ -2,7 +2,8 @@
   "name": "pisito-workspace",
   "private": true,
   "scripts": {
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
     "prettier": "3.10.1"
