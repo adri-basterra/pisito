@@ -1003,7 +1003,9 @@
             (0, r.jsxs)('p', {
               className: 'muted small',
               children: [
-                'Gratis y oficial: metros reales, a\xf1o y uso. Si el anuncio infla los metros, tu oferta baja. Necesitas la ',
+                h?.origen === 'Navarra' || /navarra/i.test(e.ccaa || '')
+                  ? 'Consulta pública de superficie principal, año y uso. Las zonas comunes pueden figurar aparte. Necesitas la '
+                  : 'Gratis y oficial: metros reales, a\xf1o y uso. Si el anuncio infla los metros, tu oferta baja. Necesitas la ',
                 (0, r.jsx)(i.Termino, { id: 'rc', children: 'referencia catastral' }),
                 '.',
               ],
@@ -1017,7 +1019,11 @@
                       (0, r.jsxs)('div', {
                         children: [
                           (0, r.jsx)('dt', { children: 'Metros' }),
-                          (0, r.jsx)('dd', { children: h.m2 ? `${h.m2} m\xb2` : '—' }),
+                          (0, r.jsx)('dd', {
+                            children: h.m2
+                              ? `${new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(h.m2)} m\xb2`
+                              : '—',
+                          }),
                         ],
                       }),
                       (0, r.jsxs)('div', {

@@ -50,7 +50,7 @@ function parseLocation(html, rc) {
     parcela,
     subarea,
     unidad,
-    direccion: address ? plain(address) : null,
+    direccion: address ? plain(address.split(/<br\s*\/?>/i)[0]) : null,
   };
 }
 

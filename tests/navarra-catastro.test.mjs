@@ -35,6 +35,7 @@ test('extracts the public Navarra record, including area, use and year', async (
     assert.equal(result.uso, 'VIVIENDA');
     assert.equal(result.tipoSuperficie, 'principal');
     assert.match(result.direccion, /doctor san martin, 3/i);
+    assert.doesNotMatch(result.direccion, /vivienda/i);
     assert.equal(requests.length, 4);
     assert.match(requests[3], /VDEC=4/);
   } finally {
