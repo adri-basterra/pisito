@@ -762,7 +762,9 @@ Un saludo.`,
           let a = () => {
             s((0, c.p0)());
             v((selected) =>
-              selected === 'activos' || c.SE.some((status) => status.id === selected)
+              selected === 'activos' ||
+              selected === 'todos' ||
+              c.SE.some((status) => status.id === selected)
                 ? selected
                 : 'activos',
             );
@@ -772,7 +774,11 @@ Un saludo.`,
         let N = (0, i.useMemo)(
             () =>
               (0, c.BI)(e ?? [], y)
-                .filter((a) => ('activos' === r ? true : (a.estado ?? 'interesa') === r))
+                .filter((a) =>
+                  'activos' === r
+                    ? (a.estado ?? 'interesa') !== 'descartado'
+                    : 'todos' === r || (a.estado ?? 'interesa') === r,
+                )
                 .map((a) => ({ g: a, inf: (0, c.qs)(a, e ?? []) })),
             [e, r, y],
           ),
@@ -915,11 +921,16 @@ Un saludo.`,
                               role: 'tablist',
                               'aria-label': 'Filtrar por estado',
                               children: [
-                                ...['activos', ...c.SE.map((a) => a.id)].map((a) => {
+                                ...['activos', 'todos', ...c.SE.map((a) => a.id)].map((a) => {
                                   let s = (e ?? []).filter((e) =>
-                                    'activos' === a ? true : (e.estado ?? 'interesa') === a,
+                                    'activos' === a
+                                      ? (e.estado ?? 'interesa') !== 'descartado'
+                                      : 'todos' === a || (e.estado ?? 'interesa') === a,
                                   ).length;
-                                  return 'activos' === a || a.startsWith('custom_') || s
+                                  return 'activos' === a ||
+                                    'todos' === a ||
+                                    a.startsWith('custom_') ||
+                                    s
                                     ? (0, o.jsxs)(
                                         'button',
                                         {
@@ -928,8 +939,10 @@ Un saludo.`,
                                           onClick: () => v(a),
                                           children: [
                                             'activos' === a
-                                              ? 'Todos'
-                                              : (c.SE.find((e) => e.id === a)?.t ?? 'Estado'),
+                                              ? 'Activo'
+                                              : 'todos' === a
+                                                ? 'Todos'
+                                                : (c.SE.find((e) => e.id === a)?.t ?? 'Estado'),
                                             ' ',
                                             (0, o.jsx)('span', { children: s }),
                                           ],
