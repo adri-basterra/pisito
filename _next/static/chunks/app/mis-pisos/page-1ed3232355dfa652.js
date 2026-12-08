@@ -759,17 +759,20 @@ Un saludo.`,
           [j, x] = (0, i.useState)([]),
           [y, M] = (0, i.useState)('');
         (0, i.useEffect)(() => {
-          let a = () => s((0, c.p0)());
+          let a = () => {
+            s((0, c.p0)());
+            v((selected) =>
+              selected === 'activos' || c.SE.some((status) => status.id === selected)
+                ? selected
+                : 'activos',
+            );
+          };
           return (a(), window.addEventListener(c.vl, a), () => window.removeEventListener(c.vl, a));
         }, []);
         let N = (0, i.useMemo)(
             () =>
               (0, c.BI)(e ?? [], y)
-                .filter((a) =>
-                  'activos' === r
-                    ? 'descartado' !== (a.estado ?? 'interesa')
-                    : (a.estado ?? 'interesa') === r,
-                )
+                .filter((a) => ('activos' === r ? true : (a.estado ?? 'interesa') === r))
                 .map((a) => ({ g: a, inf: (0, c.qs)(a, e ?? []) })),
             [e, r, y],
           ),
@@ -911,31 +914,41 @@ Un saludo.`,
                               className: 'mp-filtros',
                               role: 'tablist',
                               'aria-label': 'Filtrar por estado',
-                              children: ['activos', ...c.SE.map((a) => a.id)].map((a) => {
-                                let s = (e ?? []).filter((e) =>
-                                  'activos' === a
-                                    ? 'descartado' !== (e.estado ?? 'interesa')
-                                    : (e.estado ?? 'interesa') === a,
-                                ).length;
-                                return 'activos' === a || s
-                                  ? (0, o.jsxs)(
-                                      'button',
-                                      {
-                                        role: 'tab',
-                                        'aria-selected': r === a,
-                                        onClick: () => v(a),
-                                        children: [
-                                          'activos' === a
-                                            ? 'Todos'
-                                            : c.SE.find((e) => e.id === a).t,
-                                          ' ',
-                                          (0, o.jsx)('span', { children: s }),
-                                        ],
-                                      },
-                                      a,
-                                    )
-                                  : null;
-                              }),
+                              children: [
+                                ...['activos', ...c.SE.map((a) => a.id)].map((a) => {
+                                  let s = (e ?? []).filter((e) =>
+                                    'activos' === a ? true : (e.estado ?? 'interesa') === a,
+                                  ).length;
+                                  return 'activos' === a || a.startsWith('custom_') || s
+                                    ? (0, o.jsxs)(
+                                        'button',
+                                        {
+                                          role: 'tab',
+                                          'aria-selected': r === a,
+                                          onClick: () => v(a),
+                                          children: [
+                                            'activos' === a
+                                              ? 'Todos'
+                                              : (c.SE.find((e) => e.id === a)?.t ?? 'Estado'),
+                                            ' ',
+                                            (0, o.jsx)('span', { children: s }),
+                                          ],
+                                        },
+                                        a,
+                                      )
+                                    : null;
+                                }),
+                                (0, o.jsx)(
+                                  'button',
+                                  {
+                                    type: 'button',
+                                    className: 'mp-manage-statuses',
+                                    onClick: () => window.PISITO_OPEN_STATUS_MANAGER?.(),
+                                    children: 'Gestionar estados',
+                                  },
+                                  'manage',
+                                ),
+                              ],
                             }),
                             (0, o.jsx)('ul', {
                               className: 'piso-list',
@@ -966,9 +979,10 @@ Un saludo.`,
                                                 children: [
                                                   (0, o.jsx)('span', {
                                                     className: `mp-estado e-${a.estado ?? 'interesa'}`,
-                                                    children: c.SE.find(
-                                                      (e) => e.id === (a.estado ?? 'interesa'),
-                                                    ).t,
+                                                    children:
+                                                      c.SE.find(
+                                                        (e) => e.id === (a.estado ?? 'interesa'),
+                                                      )?.t ?? 'Estado personalizado',
                                                   }),
                                                   (0, o.jsxs)('h3', {
                                                     children: [

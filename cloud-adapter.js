@@ -279,6 +279,39 @@
           return response({ ok: true });
         }
       }
+      if (parsed.pathname === '/api/estados') {
+        const validId = (id) => /^custom_[a-f0-9]{32}$/.test(id || '');
+        if (method === 'GET') {
+          const rows = await call(
+            `/rest/v1/app_statuses?owner_id=eq.${session.user.id}&select=id,label,sort_order&order=sort_order.asc`,
+          );
+          return response(rows);
+        }
+        const value = JSON.parse(options.body || '{}');
+        const id = method === 'DELETE' ? parsed.searchParams.get('id') : value.id;
+        if (!validId(id)) return response({ error: 'ID de estado inválido.' }, 400);
+        const rowPath = `/rest/v1/app_statuses?owner_id=eq.${session.user.id}&id=eq.${id}`;
+        if (method === 'DELETE') {
+          await call(rowPath, { method: 'DELETE' });
+          return response({ ok: true });
+        }
+        const label = String(value.label || '').trim();
+        const order = Number(value.sort_order);
+        if (!label || label.length > 40 || !Number.isInteger(order) || order < 0 || order > 10000)
+          return response({ error: 'Nombre u orden de estado inválidos.' }, 400);
+        if (method === 'POST' || method === 'PUT') {
+          await call(method === 'POST' ? '/rest/v1/app_statuses' : rowPath, {
+            method: method === 'POST' ? 'POST' : 'PATCH',
+            body: JSON.stringify({
+              ...(method === 'POST' ? { owner_id: session.user.id, id } : {}),
+              label,
+              sort_order: order,
+              updated_at: new Date().toISOString(),
+            }),
+          });
+          return response({ ok: true });
+        }
+      }
       if (parsed.pathname === '/api/datos') {
         if (method === 'GET') {
           const rows = await call(

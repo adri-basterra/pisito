@@ -973,6 +973,15 @@
           j = h && e.precio ? (0, n.xb)(h, { m2: e.m2, precio: e.precio }) : null;
         async function f(e) {
           e.preventDefault();
+          const navarraReference = s.toUpperCase().replace(/[\s.-]/g, '');
+          if (/^31\d{16}[A-Z]{2}$/.test(navarraReference)) {
+            a({ rc: navarraReference, origen: 'Navarra', m2: null, anio: null, uso: null });
+            c(navarraReference);
+            m(
+              'Referencia de Navarra guardada. Consulta los metros y el año en el Catastro de Navarra.',
+            );
+            return;
+          }
           let r = (0, n.$J)(s);
           if (!r)
             return m(
@@ -1036,32 +1045,35 @@
                     (0, r.jsx)('p', { className: 'xsmall muted', children: h.direccion }),
                   (0, r.jsx)('p', {
                     className: 'cat-v',
-                    children: (0, n.FU)(h)
-                      ? j
-                        ? (0, r.jsxs)(r.Fragment, {
-                            children: [
-                              (0, r.jsx)(t.I, { name: 'alert', size: 16 }),
-                              ' El anuncio dice ',
-                              e.m2,
-                              ' m\xb2: faltan ',
-                              Math.round(j.dif),
-                              ' m\xb2. Ya hemos bajado tu oferta ',
-                              (0, l.Fb)(j.euros),
-                              '.',
-                            ],
-                          })
-                        : (0, r.jsxs)(r.Fragment, {
-                            children: [
-                              (0, r.jsx)(t.I, { name: 'check', size: 16 }),
-                              ' Los metros cuadran con el anuncio.',
-                            ],
-                          })
-                      : (0, r.jsxs)(r.Fragment, {
-                          children: [
-                            (0, r.jsx)(t.I, { name: 'alert', size: 16 }),
-                            ' No consta como vivienda: pide la licencia de cambio de uso antes de seguir.',
-                          ],
-                        }),
+                    children:
+                      h.origen === 'Navarra'
+                        ? 'Referencia de Navarra guardada; metros, año y uso pendientes de comprobar.'
+                        : (0, n.FU)(h)
+                          ? j
+                            ? (0, r.jsxs)(r.Fragment, {
+                                children: [
+                                  (0, r.jsx)(t.I, { name: 'alert', size: 16 }),
+                                  ' El anuncio dice ',
+                                  e.m2,
+                                  ' m\xb2: faltan ',
+                                  Math.round(j.dif),
+                                  ' m\xb2. Ya hemos bajado tu oferta ',
+                                  (0, l.Fb)(j.euros),
+                                  '.',
+                                ],
+                              })
+                            : (0, r.jsxs)(r.Fragment, {
+                                children: [
+                                  (0, r.jsx)(t.I, { name: 'check', size: 16 }),
+                                  ' Los metros cuadran con el anuncio.',
+                                ],
+                              })
+                          : (0, r.jsxs)(r.Fragment, {
+                              children: [
+                                (0, r.jsx)(t.I, { name: 'alert', size: 16 }),
+                                ' No consta como vivienda: pide la licencia de cambio de uso antes de seguir.',
+                              ],
+                            }),
                   }),
                 ],
               }),
@@ -1085,13 +1097,24 @@
                 }),
               ],
             }),
-            p && (0, r.jsx)('p', { className: 'msg-err small', role: 'alert', children: p }),
+            p &&
+              (0, r.jsx)('p', {
+                className: h?.origen === 'Navarra' ? 'msg-ok small' : 'msg-err small',
+                role: 'status',
+                children: p,
+              }),
             (0, r.jsx)('a', {
               className: 'xsmall',
-              href: n.ns,
+              href:
+                h?.origen === 'Navarra' || /navarra/i.test(e.ccaa || '')
+                  ? 'https://catastro.navarra.es/navegar/'
+                  : n.ns,
               target: '_blank',
               rel: 'noopener noreferrer',
-              children: '\xbfNo la tienes? B\xfascala por la direcci\xf3n en el Catastro',
+              children:
+                h?.origen === 'Navarra' || /navarra/i.test(e.ccaa || '')
+                  ? 'Consultar el Catastro de Navarra'
+                  : '\xbfNo la tienes? B\xfascala por la direcci\xf3n en el Catastro',
             }),
           ],
         });

@@ -1457,6 +1457,17 @@
           { id: 'cerrado', t: 'Precio cerrado' },
           { id: 'descartado', t: 'Descartado' },
         ];
+      const standardStatuses = c.slice();
+      window.PISITO_SET_STATUSES = (items) => {
+        c.splice(
+          0,
+          c.length,
+          ...standardStatuses,
+          ...items.map((item) => ({ id: item.id, t: item.label })),
+        );
+        window.dispatchEvent(new Event(l));
+      };
+      window.PISITO_SET_STATUSES(window.PISITO_STATUS_ITEMS || []);
       function u() {
         try {
           return 'undefined' == typeof localStorage ? null : localStorage;

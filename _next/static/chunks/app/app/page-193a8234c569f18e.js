@@ -357,7 +357,7 @@
                     children: [
                       (0, i.jsx)('span', {
                         className: `mp-estado e-${s}`,
-                        children: j.SE.find((a) => a.id === s).t,
+                        children: j.SE.find((a) => a.id === s)?.t ?? 'Estado personalizado',
                       }),
                       t > 0 &&
                         (0, i.jsxs)('span', {

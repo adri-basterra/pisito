@@ -5,3 +5,13 @@ Acceso privado. El repositorio contiene solo la aplicación estática; los datos
 Los JavaScript y CSS publicados están formateados. Las páginas HTML capturadas de Next.js conservan su estructura original para que React pueda hidratarlas sin alterar su contenido.
 
 Para comprobar el formato: `npm ci && npm run format:check`.
+
+## Estados de los pisos
+
+La tabla `public.app_statuses` guarda los estados personalizados, su nombre y orden, separados de `app_state`. Antes de publicar esta versión, ejecutar [`supabase/app_statuses.sql`](supabase/app_statuses.sql) una vez en el editor SQL del proyecto Supabase. Las políticas RLS dejan consultar y modificar cada fila solo al administrador propietario. Si borras un estado con pisos, estos pasan a «Me interesa» antes de borrar la fila.
+
+El filtro «Todos» incluye también los pisos descartados. Los estados integrados conservan su nombre y orden; «Gestionar estados» permite añadir, renombrar, ordenar y borrar los estados personalizados.
+
+## Referencias catastrales de Navarra
+
+La app acepta la referencia del bien inmueble de Navarra ([18 cifras y 2 letras, empezando por `31`](https://www.navarra.es/documents/48192/21996571/2.1%2BObtenci%C3%B3n%2Breferencia%2Bcatastral%2Bok.pdf/e02c3bb6-6c9c-c5c3-5e51-c9337eb8605c?t=1693206772797)) y la guarda en la ficha. La consulta automática de metros, año y uso usa el Catastro estatal y no sirve para Navarra; la ficha enlaza al visor oficial navarro para comprobar esos datos.

@@ -521,7 +521,10 @@
           T = a.estado ?? 'interesa',
           k = (0, E.BO)(a.piso),
           L = d.T[P?.veredicto ?? a.veredicto],
-          D = q[T];
+          D = q[T] ?? {
+            t: x.SE.find((status) => status.id === T)?.t ?? 'Estado personalizado',
+            d: 'Puedes cambiar el estado de este piso cuando quieras.',
+          };
         async function H(e) {
           if (!e) return;
           C('');
