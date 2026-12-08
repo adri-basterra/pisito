@@ -14,4 +14,6 @@ El filtro «Todos» incluye también los pisos descartados. Los estados integrad
 
 ## Referencias catastrales de Navarra
 
-La app acepta la referencia del bien inmueble de Navarra ([18 cifras y 2 letras, empezando por `31`](https://www.navarra.es/documents/48192/21996571/2.1%2BObtenci%C3%B3n%2Breferencia%2Bcatastral%2Bok.pdf/e02c3bb6-6c9c-c5c3-5e51-c9337eb8605c?t=1693206772797)) y la guarda en la ficha. La consulta automática de metros, año y uso usa el Catastro estatal y no sirve para Navarra; la ficha enlaza al visor oficial navarro para comprobar esos datos.
+La app acepta la referencia del bien inmueble de Navarra ([18 cifras y 2 letras, empezando por `31`](https://www.navarra.es/documents/48192/21996571/2.1%2BObtenci%C3%B3n%2Breferencia%2Bcatastral%2Bok.pdf/e02c3bb6-6c9c-c5c3-5e51-c9337eb8605c?t=1693206772797)). La función [`catastro-navarra`](supabase/functions/catastro-navarra/index.ts) consulta la ficha pública del Registro de la Riqueza Territorial, la unidad inmobiliaria y la ficha pública de valoración. Devuelve superficie principal, año de construcción, uso y dirección; no consulta titularidad ni valor catastral. Se despliega como Edge Function en Supabase con el nombre `catastro-navarra` y verificación de JWT activada.
+
+La superficie principal navarra puede excluir zonas comunes. La aplicación la muestra, pero no reduce automáticamente la oferta por diferencias con los metros del anuncio. La referencia `310000000001991552SS` devolvió 91,14 m² principales, uso VIVIENDA y año 1971 en la consulta pública del 8 de diciembre de 2026.

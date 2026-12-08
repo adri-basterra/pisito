@@ -973,15 +973,6 @@
           j = h && e.precio ? (0, n.xb)(h, { m2: e.m2, precio: e.precio }) : null;
         async function f(e) {
           e.preventDefault();
-          const navarraReference = s.toUpperCase().replace(/[\s.-]/g, '');
-          if (/^31\d{16}[A-Z]{2}$/.test(navarraReference)) {
-            a({ rc: navarraReference, origen: 'Navarra', m2: null, anio: null, uso: null });
-            c(navarraReference);
-            m(
-              'Referencia de Navarra guardada. Consulta los metros y el año en el Catastro de Navarra.',
-            );
-            return;
-          }
           let r = (0, n.$J)(s);
           if (!r)
             return m(
@@ -991,9 +982,11 @@
           try {
             let e = await fetch(`/api/catastro?rc=${r}`),
               s = await e.json().catch(() => ({}));
-            e.ok && s.catastro
-              ? a(s.catastro)
-              : m(s.error ?? 'No hemos podido consultar el Catastro.');
+            if (e.ok && s.catastro) {
+              a(s.catastro);
+              c(r);
+              m('Datos públicos comprobados en el Catastro.');
+            } else m(s.error ?? 'No hemos podido consultar el Catastro.');
           } catch {
             m('Sin conexi\xf3n: prueba otra vez.');
           } finally {
@@ -1047,7 +1040,9 @@
                     className: 'cat-v',
                     children:
                       h.origen === 'Navarra'
-                        ? 'Referencia de Navarra guardada; metros, año y uso pendientes de comprobar.'
+                        ? h.m2
+                          ? 'Superficie principal oficial: puede excluir zonas comunes. No ajustamos la oferta automáticamente por esta diferencia.'
+                          : 'Referencia de Navarra guardada; vuelve a comprobarla para obtener los datos oficiales.'
                         : (0, n.FU)(h)
                           ? j
                             ? (0, r.jsxs)(r.Fragment, {
@@ -1099,7 +1094,7 @@
             }),
             p &&
               (0, r.jsx)('p', {
-                className: h?.origen === 'Navarra' ? 'msg-ok small' : 'msg-err small',
+                className: h?.m2 ? 'msg-ok small' : 'msg-err small',
                 role: 'status',
                 children: p,
               }),
@@ -1107,7 +1102,9 @@
               className: 'xsmall',
               href:
                 h?.origen === 'Navarra' || /navarra/i.test(e.ccaa || '')
-                  ? 'https://catastro.navarra.es/navegar/'
+                  ? h?.rc
+                    ? `https://catastro.navarra.es/alfanum/bienInmueble.aspx?BIENINMUEBLE=${encodeURIComponent(h.rc)}&lang=es`
+                    : 'https://catastro.navarra.es/navegar/'
                   : n.ns,
               target: '_blank',
               rel: 'noopener noreferrer',

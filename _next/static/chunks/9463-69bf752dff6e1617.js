@@ -1032,6 +1032,8 @@
         return /^[0-9A-Z]{7}[0-9A-Z]{7}[0-9]{4}[A-Z]{2}$/.test(a) ? a : null;
       }
       function t(e, a) {
+        // Navarra reports principal area separately from shared area.
+        if (e?.origen === 'Navarra') return null;
         if (!e?.m2 || !a.m2) return null;
         let o = a.m2 - e.m2;
         return o <= Math.max(i.xv.min, a.m2 * i.xv.pct)

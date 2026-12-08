@@ -73,13 +73,9 @@ test('custom statuses have independent create, edit, order, and delete persisten
   assert.deepEqual(await (await window.fetch('/api/estados')).json(), []);
 });
 
-test('the Navarra reference supplied by the user matches the accepted format', () => {
+test('the Navarra reference supplied by the user uses its dedicated function', () => {
   const reference = '310000000001991552SS';
   assert.match(reference, /^31\d{16}[A-Z]{2}$/);
-  const bundle = readFileSync(
-    new URL('../_next/static/chunks/9339-2a43685a437e567e.js', import.meta.url),
-    'utf8',
-  );
-  assert.match(bundle, /\^31\\d\{16\}\[A-Z\]\{2\}\$/);
-  assert.match(bundle, /Catastro de Navarra/);
+  const adapter = readFileSync(new URL('../cloud-adapter.js', import.meta.url), 'utf8');
+  assert.match(adapter, /\? 'catastro-navarra' : 'catastro'/);
 });

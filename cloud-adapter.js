@@ -379,9 +379,14 @@
         );
       }
       if (parsed.pathname === '/api/catastro') {
-        const result = await call('/functions/v1/catastro', {
+        const rc = parsed.searchParams
+          .get('rc')
+          ?.toUpperCase()
+          .replace(/[\s.-]/g, '');
+        const functionName = /^31\d{16}[A-Z]{2}$/.test(rc || '') ? 'catastro-navarra' : 'catastro';
+        const result = await call(`/functions/v1/${functionName}`, {
           method: 'POST',
-          body: JSON.stringify({ rc: parsed.searchParams.get('rc') }),
+          body: JSON.stringify({ rc }),
         });
         return response(result);
       }
