@@ -1,0 +1,103 @@
+404.html
+  s_da3e0507161cba::t_f486e36792d7c1 16
+_next/static/chunks/9339-2a43685a437e567e.js
+  s_da3e0507161cba::t_8fd7cae6a6db47 976-984,1048-1076,1100-1105,1108-1111,1114-1117
+_next/static/chunks/app/mis-pisos/piso/page-5ee80b2a2f8a3315.js
+  s_da3e0507161cba::t_1c4f8df480ea0f 524-527
+academia.html
+  s_da3e0507161cba::t_ba3bef9a14c701 1
+academia/arras/index.html
+  s_da3e0507161cba::t_490d060188329f 11,13-14
+academia/cuanto-puedes-pagar/index.html
+  s_da3e0507161cba::t_f7377dc8368564 11,13-14
+academia/estrategia-de-busqueda/index.html
+  s_da3e0507161cba::t_2ee628c8b7b5d8 11,13-14
+academia/gastos-e-impuestos/index.html
+  s_da3e0507161cba::t_738f79930ee337 11,13-14
+academia/hipoteca/index.html
+  s_da3e0507161cba::t_ba3cc686b4c6d7 11,13-14
+academia/index.html
+  s_da3e0507161cba::t_5ad5872a2b0d34 1
+academia/la-visita/index.html
+  s_da3e0507161cba::t_b2719bf6665ac2 11,13-14
+academia/negociar/index.html
+  s_da3e0507161cba::t_d599bcbe282a42 11,13-14
+academia/papeles/index.html
+  s_da3e0507161cba::t_545afa27e2a595 11,13-14
+academia/senales-de-chollo/index.html
+  s_da3e0507161cba::t_9ac59316ef8cd2 11,13-14
+analizar.html
+  s_da3e0507161cba::t_0a1627d5525846 1
+analizar/index.html
+  s_da3e0507161cba::t_cecfe4013930eb 1
+app.html
+  s_da3e0507161cba::t_e3f8b4e054d324 1
+app/index.html
+  s_da3e0507161cba::t_29cd6c90697246 1
+comparar.html
+  s_da3e0507161cba::t_bfedcf5fde8f99 1
+comparar/index.html
+  s_da3e0507161cba::t_669cb607ce2f57 1
+importar.html
+  s_da3e0507161cba::t_155d4928ac9317 14
+importar/index.html
+  s_da3e0507161cba::t_b5bd96edbbafc4 14
+index.html
+  s_da3e0507161cba::t_a17bb39e8b72db 16
+mi-compra.html
+  s_da3e0507161cba::t_c56b6169cecc03 1
+mi-compra/buscar/index.html
+  s_da3e0507161cba::t_167447ec514f8d 11,13-14
+mi-compra/index.html
+  s_da3e0507161cba::t_38cc898e17ef53 1
+mis-pisos.html
+  s_da3e0507161cba::t_c898c2fa2a4d5e 1
+mis-pisos/index.html
+  s_da3e0507161cba::t_81a5c3d52ef340 1
+mis-pisos/piso/index.html
+  s_da3e0507161cba::t_63f5a0a596a444 1
+perfil/index.html
+  s_da3e0507161cba::t_afbd26e1b46ce9 1
+piso.html
+  s_da3e0507161cba::t_505376f3fb3886 1
+presupuesto/index.html
+  s_da3e0507161cba::t_360dff66023f92 1
+status-manager.css
+  s_da3e0507161cba::t_7f33a35fe46e86 1-122
+status-manager.js
+  s_da3e0507161cba::t_97429e3315700c 1-212
+tests/statuses.test.mjs
+  s_da3e0507161cba::t_61c14d36b8e8f6 1-85
+zonas.html
+  s_da3e0507161cba::t_65af06770f72eb 1
+zonas/index.html
+  s_da3e0507161cba::t_98f256c620652f 1
+README.md
+  s_da3e0507161cba::t_f555ce0590d0e4 8-17
+_next/static/chunks/9463-69bf752dff6e1617.js
+  s_da3e0507161cba::t_ab164f8d8708c3 1460-1470
+_next/static/chunks/app/app/page-193a8234c569f18e.js
+  s_da3e0507161cba::t_2e148876006164 360
+_next/static/chunks/app/mis-pisos/page-1ed3232355dfa652.js
+  s_da3e0507161cba::t_79cf6694cb543e 762-769,775,917-951,982-985
+cloud-adapter.js
+  s_da3e0507161cba::t_0e7c4a54f3830c 282-314
+supabase/app_statuses.sql
+  s_da3e0507161cba::t_43d86fc29972d9 1-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f6cddc683a4ff3fa536d980512811c8160a2545f",
+  "prompts": {},
+  "sessions": {
+    "s_da3e0507161cba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21cae-0800-71d3-9671-4d19cd76d4e0",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Adriana <adrianabru@ext.inditex.com>"
+    }
+  }
+}
