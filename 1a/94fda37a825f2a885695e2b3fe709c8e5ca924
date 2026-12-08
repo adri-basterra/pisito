@@ -1,0 +1,95 @@
+404.html
+  s_da3e0507161cba::t_dd1f8b857a8358 16
+academia.html
+  s_da3e0507161cba::t_f0cb0e0c989a38 1
+academia/arras/index.html
+  s_da3e0507161cba::t_683926d09a8d62 11
+academia/cuanto-puedes-pagar/index.html
+  s_da3e0507161cba::t_c25ee5c3867d30 11
+academia/estrategia-de-busqueda/index.html
+  s_da3e0507161cba::t_243fb264b287df 11
+academia/gastos-e-impuestos/index.html
+  s_da3e0507161cba::t_244196073a94df 11
+academia/hipoteca/index.html
+  s_da3e0507161cba::t_82930b1bd69936 11
+academia/index.html
+  s_da3e0507161cba::t_fd9881343078f8 1
+academia/la-visita/index.html
+  s_da3e0507161cba::t_1babd4500bf212 11
+academia/negociar/index.html
+  s_da3e0507161cba::t_b630459a171b3d 11
+academia/papeles/index.html
+  s_da3e0507161cba::t_2f3f9734a5c80e 11
+academia/senales-de-chollo/index.html
+  s_da3e0507161cba::t_d6d0482b1cd14d 11
+analizar.html
+  s_da3e0507161cba::t_a4153d0c6f0f2b 1
+analizar/index.html
+  s_da3e0507161cba::t_3ba571f51ef79a 1
+app.html
+  s_da3e0507161cba::t_0e7d302005d3ea 1
+app/index.html
+  s_da3e0507161cba::t_0742fe8d57ecac 1
+cloud-adapter.js
+  s_da3e0507161cba::t_4f1639f19cc152 382-387,389
+comparar.html
+  s_da3e0507161cba::t_620a45663d5376 1
+comparar/index.html
+  s_da3e0507161cba::t_2b4d6b272de044 1
+importar.html
+  s_da3e0507161cba::t_e4629efcc9d0fd 14
+importar/index.html
+  s_da3e0507161cba::t_dbf06bc9a86ae5 14
+index.html
+  s_da3e0507161cba::t_7424e9869e5f1e 16
+mi-compra.html
+  s_da3e0507161cba::t_9fe24bfcda3dce 1
+mi-compra/buscar/index.html
+  s_da3e0507161cba::t_abee3036efea44 11
+mi-compra/index.html
+  s_da3e0507161cba::t_4dde305fb5db01 1
+mis-pisos.html
+  s_da3e0507161cba::t_2c104b4109eff4 1
+mis-pisos/index.html
+  s_da3e0507161cba::t_f7bfe41c9f1c7c 1
+mis-pisos/piso/index.html
+  s_da3e0507161cba::t_a484009262bfda 1
+perfil/index.html
+  s_da3e0507161cba::t_10c7976f410137 1
+piso.html
+  s_da3e0507161cba::t_affc762d6ace38 1
+presupuesto/index.html
+  s_da3e0507161cba::t_422636c52a1296 1
+supabase/functions/catastro-navarra/index.ts
+  s_da3e0507161cba::t_6679b7a714f951 1-176
+zonas.html
+  s_da3e0507161cba::t_dd46b05803f70c 1
+zonas/index.html
+  s_da3e0507161cba::t_5233855f84f44c 1
+README.md
+  s_da3e0507161cba::t_e8ab731cad78c7 17-19
+_next/static/chunks/9339-2a43685a437e567e.js
+  s_da3e0507161cba::t_c9d6c5c8c1a993 985-989,1043-1045,1097,1105-1107
+_next/static/chunks/9463-69bf752dff6e1617.js
+  s_da3e0507161cba::t_4afa37a7a0e8db 1035-1036
+tests/navarra-catastro.test.mjs
+  s_da3e0507161cba::t_fa168e5ef1466f 1-79
+tests/statuses.test.mjs
+  s_da3e0507161cba::t_69c11e50409f57 76,79-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1a94fda37a825f2a885695e2b3fe709c8e5ca924",
+  "prompts": {},
+  "sessions": {
+    "s_da3e0507161cba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21cae-0800-71d3-9671-4d19cd76d4e0",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Adriana <adrianabru@ext.inditex.com>"
+    }
+  }
+}
