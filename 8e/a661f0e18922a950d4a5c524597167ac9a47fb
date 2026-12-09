@@ -1,0 +1,87 @@
+404.html
+  s_da3e0507161cba::t_b2bb8a70526b77 16
+academia.html
+  s_da3e0507161cba::t_bdcc125b0d4c17 1
+academia/arras/index.html
+  s_da3e0507161cba::t_ab9f63bee94c36 11
+academia/cuanto-puedes-pagar/index.html
+  s_da3e0507161cba::t_14e5f7b8961761 11
+academia/estrategia-de-busqueda/index.html
+  s_da3e0507161cba::t_d84aebf19f780c 11
+academia/gastos-e-impuestos/index.html
+  s_da3e0507161cba::t_9d8ac790761a1e 11
+academia/hipoteca/index.html
+  s_da3e0507161cba::t_7e98490529a9b9 11
+academia/index.html
+  s_da3e0507161cba::t_984d3f21ed491d 1
+academia/la-visita/index.html
+  s_da3e0507161cba::t_9a525f09358016 11
+academia/negociar/index.html
+  s_da3e0507161cba::t_4b6cf939faca7e 11
+academia/papeles/index.html
+  s_da3e0507161cba::t_fda58519fe6f7e 11
+academia/senales-de-chollo/index.html
+  s_da3e0507161cba::t_c5a66bddc27b15 11
+analizar.html
+  s_da3e0507161cba::t_354a1623fa523d 1
+analizar/index.html
+  s_da3e0507161cba::t_332d1596b15583 1
+app.html
+  s_da3e0507161cba::t_b8ab8837f97ef0 1
+app/index.html
+  s_da3e0507161cba::t_892b68dd816928 1
+comparar.html
+  s_da3e0507161cba::t_ae8b4c5ba5845c 1
+comparar/index.html
+  s_da3e0507161cba::t_b752c56c7af3c5 1
+importar.html
+  s_da3e0507161cba::t_38f05577423ad7 14
+importar/index.html
+  s_da3e0507161cba::t_32c272f31d9f84 14
+index.html
+  s_da3e0507161cba::t_47b5408b8b8d04 16
+mi-compra.html
+  s_da3e0507161cba::t_901db54a628ce6 1
+mi-compra/buscar/index.html
+  s_da3e0507161cba::t_034e1901ef94a0 11
+mi-compra/index.html
+  s_da3e0507161cba::t_6a7ee8070205a8 1
+mis-pisos.html
+  s_da3e0507161cba::t_b92a9cebe0f1bc 1
+mis-pisos/index.html
+  s_da3e0507161cba::t_c85a70c601a3cc 1
+mis-pisos/piso/index.html
+  s_da3e0507161cba::t_3acaf6aaa21345 1
+perfil/index.html
+  s_da3e0507161cba::t_d5b562eb63a969 1
+piso.html
+  s_da3e0507161cba::t_e5afb5ffed02fb 1
+presupuesto/index.html
+  s_da3e0507161cba::t_d962b12afdcf92 1
+zonas.html
+  s_da3e0507161cba::t_6f2b309c6d54be 1
+zonas/index.html
+  s_da3e0507161cba::t_3dbc28ad81be10 1
+README.md
+  s_da3e0507161cba::t_609caa416f8a36 27-33
+cloud-adapter.js
+  s_da3e0507161cba::t_75997c04857299 26-40,314-315,320-368,371-375,384-396,432-435
+supabase/app_state_history.sql
+  s_da3e0507161cba::t_3a736240c90bdf 1-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8ea661f0e18922a950d4a5c524597167ac9a47fb",
+  "prompts": {},
+  "sessions": {
+    "s_da3e0507161cba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21cae-0800-71d3-9671-4d19cd76d4e0",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Adriana <adrianabru@ext.inditex.com>"
+    }
+  }
+}
