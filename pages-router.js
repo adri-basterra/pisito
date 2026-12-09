@@ -7,6 +7,35 @@
       return path;
     return base + path.slice(1);
   };
+  // Keep the real href inside the Pages base path. Native browser actions
+  // (Cmd/Ctrl+click, middle click, copy link) do not pass through our click handler.
+  const normalizeLink = (link) => {
+    const href = link.getAttribute('href');
+    if (href?.startsWith('/') && !href.startsWith('//') && !href.startsWith(base))
+      link.setAttribute('href', route(href));
+  };
+  const normalizeLinks = (node) => {
+    if (node.nodeType !== 1) return;
+    if (node.matches?.('a[href]')) normalizeLink(node);
+    node.querySelectorAll?.('a[href]').forEach(normalizeLink);
+  };
+  const observeLinks = () => {
+    normalizeLinks(document.documentElement);
+    new MutationObserver((changes) => {
+      for (const change of changes) {
+        if (change.type === 'attributes') normalizeLink(change.target);
+        else change.addedNodes.forEach(normalizeLinks);
+      }
+    }).observe(document.documentElement, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['href'],
+    });
+  };
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', observeLinks, { once: true });
+  else observeLinks();
   document.addEventListener(
     'click',
     (event) => {
