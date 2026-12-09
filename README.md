@@ -24,4 +24,10 @@ Las alertas legales se leen solo del anuncio, antes de los enlaces y servicios d
 
 El campo `piso.garaje` admite `true`, `false` o `null`. El análisis marca «sí» cuando el anuncio incluye claramente una plaza, «no» cuando excluye claramente el garaje y «sin confirmar» cuando falta evidencia o el garaje es opcional. Se muestra en la tarjeta y se puede corregir desde la ficha. Al volver a analizar un piso, un resultado sin confirmar conserva el dato previamente comprobado.
 
-El 9 de diciembre de 2026 se revisaron los 28 pisos guardados: seis anuncios o notas confirmaban garaje y 22 quedaron sin confirmar. No se infirió «sin garaje» por la mera ausencia de mención. También se corrigió la única ficha marcada erróneamente como ocupada: el anuncio indicaba alquiler con inquilinos.
+El 9 de diciembre de 2026 se revisaron los 28 pisos guardados. No se infiere «sin garaje» por la mera ausencia de mención. El anuncio de una ficha marcada erróneamente como ocupada indicaba alquiler con inquilinos.
+
+## Sincronización y copias
+
+Supabase es la fuente principal. Al cargar, la versión remota sustituye una copia local antigua. Si el navegador conserva más pisos que la nube, la sincronización se detiene y ofrece recuperar explícitamente esa copia. Una actualización concurrente también se detiene y muestra un aviso. Las fotos no se eliminan por una comparación automática con el estado; solo se borran al eliminar expresamente el piso.
+
+La tabla [`app_state_history`](supabase/app_state_history.sql) conserva hasta 20 versiones anteriores del estado, solo visibles para el administrador. No incluye las fotos, que están en `app_photos`. Esta copia de seguridad se creó tras detectar una pérdida por sincronización el 9 de diciembre de 2026; no puede recuperar versiones anteriores a su instalación.

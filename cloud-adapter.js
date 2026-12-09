@@ -23,6 +23,21 @@
   const nativeFetch = window.fetch.bind(window);
   const storageKey = 'pc_cloud_session';
   const empty = { ruta: null, academia: null, pisos: [], t: 0 };
+  let lastReadUpdatedAt = null;
+  let hasReadState = false;
+  let syncConflict = false;
+  let conflictNotice = null;
+  function showSyncError(message) {
+    let notice = document.getElementById('pisito-sync-error');
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'pisito-sync-error';
+      notice.style.cssText =
+        'position:fixed;z-index:2147483646;right:16px;bottom:16px;max-width:380px;padding:16px;background:#fff;border:2px solid #a34a24;border-radius:10px;box-shadow:0 6px 24px #0003;font:14px system-ui;color:#17231c';
+      document.body.appendChild(notice);
+    }
+    notice.textContent = message;
+  }
   let session = null;
   try {
     session = JSON.parse(localStorage.getItem(storageKey) || 'null');
@@ -75,28 +90,6 @@
       throw new Error(reason);
     }
     return value;
-  }
-  async function cleanOrphanPhotos(data, stateUpdatedAt, photos) {
-    if (!Array.isArray(data.pisos)) return;
-    const stateTime = Date.parse(stateUpdatedAt);
-    if (!Number.isFinite(stateTime)) return;
-    const propertyIds = new Set(data.pisos.map((property) => property.id));
-    const orphans = photos.filter((photo) => {
-      const photoTime = Date.parse(photo.updated_at);
-      return (
-        !propertyIds.has(photo.property_id) &&
-        Number.isFinite(photoTime) &&
-        stateTime - photoTime > 5000
-      );
-    });
-    await Promise.allSettled(
-      orphans.map((photo) =>
-        call(
-          `/rest/v1/app_photos?owner_id=eq.${session.user.id}&property_id=eq.${encodeURIComponent(photo.property_id)}`,
-          { method: 'DELETE' },
-        ),
-      ),
-    );
   }
   async function verify() {
     if (!session?.refresh_token) return false;
@@ -318,15 +311,68 @@
             `/rest/v1/app_state?owner_id=eq.${session.user.id}&select=data,updated_at`,
           );
           const data = rows[0]?.data || empty;
+          lastReadUpdatedAt = rows[0]?.updated_at || null;
+          hasReadState = true;
           const photos = await call(
             `/rest/v1/app_photos?owner_id=eq.${session.user.id}&select=property_id,data_url,updated_at`,
           );
-          // A missing property may still be saving in another tab. Only remove
-          // photos older than the committed state by more than five seconds.
-          if (rows.length) await cleanOrphanPhotos(data, rows[0].updated_at, photos);
           const byId = new Map(photos.map((photo) => [photo.property_id, photo.data_url]));
+          let localProperties = [];
+          try {
+            localProperties = JSON.parse(localStorage.getItem('pl_pisos') || '[]');
+          } catch {
+            /* Ignore a corrupt local cache. */
+          }
+          const localCount = Array.isArray(localProperties) ? localProperties.length : 0;
+          const remoteCount = Array.isArray(data.pisos) ? data.pisos.length : 0;
+          syncConflict = localCount > remoteCount;
+          if (syncConflict && !Number(localStorage.getItem('pl_nube_t')))
+            localStorage.setItem('pl_nube_t', String(Date.now()));
+          if (syncConflict && !conflictNotice) {
+            conflictNotice = document.createElement('div');
+            conflictNotice.style.cssText =
+              'position:fixed;z-index:2147483646;right:16px;bottom:16px;max-width:380px;padding:16px;background:#fff;border:2px solid #a34a24;border-radius:10px;box-shadow:0 6px 24px #0003;font:14px system-ui;color:#17231c';
+            conflictNotice.innerHTML = `<strong>Hay más pisos en este navegador</strong><p>Aquí hay ${localCount} y en la nube ${remoteCount}. Se ha detenido la sincronización para conservar ambas copias.</p><button type="button" style="padding:9px 12px;border:0;border-radius:6px;background:#07553e;color:white;cursor:pointer">Recuperar copia local en la nube</button>`;
+            conflictNotice.querySelector('button').addEventListener('click', async (event) => {
+              event.target.disabled = true;
+              try {
+                const pisos = JSON.parse(localStorage.getItem('pl_pisos') || '[]');
+                if (!Array.isArray(pisos) || pisos.length <= remoteCount)
+                  throw new Error('La copia local ya no tiene más pisos.');
+                const result = await window.fetch('/api/datos', {
+                  method: 'PUT',
+                  headers: { 'Content-Type': 'application/json', 'X-Pisito-Recover': 'true' },
+                  body: JSON.stringify({
+                    ruta: JSON.parse(localStorage.getItem('pl_ruta') || 'null'),
+                    academia: JSON.parse(localStorage.getItem('pl_academia') || 'null'),
+                    pisos,
+                    t: Date.now(),
+                  }),
+                });
+                if (!result.ok)
+                  throw new Error((await result.json()).error || 'No se pudo recuperar.');
+                conflictNotice.remove();
+                conflictNotice = null;
+                syncConflict = false;
+                location.reload();
+              } catch (error) {
+                event.target.disabled = false;
+                conflictNotice.querySelector('p').textContent = error.message;
+              }
+            });
+            document.body.appendChild(conflictNotice);
+          }
+          if (!syncConflict && conflictNotice) {
+            conflictNotice.remove();
+            conflictNotice = null;
+          }
           return response({
             ...data,
+            // Supabase is authoritative on a normal load. A larger local copy
+            // is held for explicit recovery instead of being silently erased.
+            t: syncConflict
+              ? Number(localStorage.getItem('pl_nube_t')) || Date.now()
+              : Math.max(Number(data.t) || 0, Number(localStorage.getItem('pl_nube_t')) || 0) + 1,
             pisos: (data.pisos || []).map((p) =>
               byId.has(p.id) ? { ...p, piso: { ...p.piso, foto: byId.get(p.id) } } : p,
             ),
@@ -335,6 +381,19 @@
         if (method === 'PUT') {
           const data = JSON.parse(options.body || '{}');
           if (!Array.isArray(data.pisos)) return response({ error: 'Datos inválidos' }, 400);
+          const recovering = options.headers?.['X-Pisito-Recover'] === 'true';
+          if (!hasReadState || (syncConflict && !recovering))
+            return response({ error: 'Sincronización pendiente. Recarga antes de guardar.' }, 409);
+          const current = await call(
+            `/rest/v1/app_state?owner_id=eq.${session.user.id}&select=updated_at`,
+          );
+          if ((current[0]?.updated_at || null) !== lastReadUpdatedAt) {
+            showSyncError('La nube cambió en otra pestaña. Recarga antes de guardar más cambios.');
+            return response(
+              { error: 'La nube cambió en otra pestaña. Recarga antes de guardar.' },
+              409,
+            );
+          }
           const photos = data.pisos
             .filter(
               (p) =>
@@ -370,6 +429,10 @@
               updated_at: new Date().toISOString(),
             }),
           });
+          const saved = await call(
+            `/rest/v1/app_state?owner_id=eq.${session.user.id}&select=updated_at`,
+          );
+          lastReadUpdatedAt = saved[0]?.updated_at || null;
           return response({ ok: true });
         }
       }
