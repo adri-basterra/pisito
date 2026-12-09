@@ -1097,7 +1097,7 @@
               legalText,
             )
               ? false
-              : /\b(?:garaje opcional|plaza de garaje opcional|garaje no incluido|plaza de garaje no incluida)\b/.test(
+              : /\b(?:garaje opcional|plaza de garaje opcional|garaje no incluido|plaza de garaje no incluida|(?:posibilidad|opci[oó]n) de (?:una )?plaza de garaje|plaza de garaje[^.\n]{0,50}no incluid[ao] en el precio)\b/.test(
                     legalText,
                   )
                 ? null

@@ -68,6 +68,12 @@ test('garage is inferred only from this listing, with unknown kept distinct', ()
   assert.equal(parse('Piso 240.000 € 75 m². Plaza de garaje incluida en el precio.').garaje, true);
   assert.equal(parse('Piso 240.000 € 75 m². Sin garaje.').garaje, false);
   assert.equal(parse('Piso 240.000 € 75 m². Garaje opcional.').garaje, null);
+  assert.equal(
+    parse(
+      'Piso 195.000 € 87 m². Existe la posibilidad de una plaza de garaje en el edificio (No incluida en el precio).',
+    ).garaje,
+    null,
+  );
   assert.equal(parse('Piso 240.000 € 75 m². Pregunta por aparcamiento.').garaje, null);
   assert.equal(parse('Piso 240.000 € 75 m². Servicios de idealista Garaje incluido').garaje, null);
 });
