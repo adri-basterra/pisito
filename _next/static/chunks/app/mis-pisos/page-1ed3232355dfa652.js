@@ -1020,6 +1020,11 @@ Un saludo.`,
                                                       (a.nombre || a.piso.zona) && a.piso.municipio
                                                         ? a.piso.municipio
                                                         : null,
+                                                      a.piso.garaje === true
+                                                        ? 'Garaje'
+                                                        : a.piso.garaje === false
+                                                          ? 'Sin garaje'
+                                                          : 'Garaje sin confirmar',
                                                       a.piso.anio ? `A\xf1o ${a.piso.anio}` : null,
                                                       `Guardado el ${(0, c.By)(a.fecha)}`,
                                                     ]

@@ -606,6 +606,11 @@
                               a.piso.habitaciones ? `${a.piso.habitaciones} hab.` : null,
                               a.piso.m2 ? `${a.piso.m2} m\xb2` : null,
                               a.nombre || a.piso.zona ? a.piso.municipio : null,
+                              a.piso.garaje === true
+                                ? 'Garaje'
+                                : a.piso.garaje === false
+                                  ? 'Sin garaje'
+                                  : 'Garaje sin confirmar',
                             ]
                               .filter(Boolean)
                               .join(' \xb7 '),
@@ -624,6 +629,26 @@
                         ],
                       }),
                       (0, i.jsx)('span', { className: `badge ${L.badge}`, children: L.t }),
+                    ],
+                  }),
+                  (0, i.jsxs)('label', {
+                    className: 'small',
+                    children: [
+                      'Garaje ',
+                      (0, i.jsxs)('select', {
+                        className: 'input',
+                        'aria-label': 'Garaje del piso',
+                        value: a.piso.garaje === true ? 'si' : a.piso.garaje === false ? 'no' : '',
+                        onChange: (event) =>
+                          (0, x.v8)(a.id, {
+                            garaje: event.target.value === '' ? null : event.target.value === 'si',
+                          }),
+                        children: [
+                          (0, i.jsx)('option', { value: '', children: 'Sin confirmar' }),
+                          (0, i.jsx)('option', { value: 'si', children: 'Sí' }),
+                          (0, i.jsx)('option', { value: 'no', children: 'No' }),
+                        ],
+                      }),
                     ],
                   }),
                   (0, i.jsx)('div', {

@@ -1061,6 +1061,12 @@
             return a ? Number(a[1]) : null;
           })(a),
           d = (0, n.I6)(a, u);
+        // Copied portal pages include recommendations and service links. Legal
+        // signals must come from this listing, never from that generic footer.
+        let legalEnd = o.search(
+            /\b(?:otros anuncios similares a este|servicios de idealista|servicios de fotocasa|sobre idealista)\b/,
+          ),
+          legalText = legalEnd < 0 ? o : o.slice(0, legalEnd);
         return {
           precio: (function (e) {
             for (let a of e.matchAll(
@@ -1086,6 +1092,20 @@
             return a ?? o;
           })(a),
           habitaciones: s ? Number(s[1]) : null,
+          garaje:
+            /\b(?:sin garaje|sin plaza de garaje|no (?:tiene|dispone de) (?:plaza de )?(?:garaje|parking)|without (?:garage|parking))\b/.test(
+              legalText,
+            )
+              ? false
+              : /\b(?:garaje opcional|plaza de garaje opcional|garaje no incluido|plaza de garaje no incluida)\b/.test(
+                    legalText,
+                  )
+                ? null
+                : /\b(?:garaje incluido|plaza de garaje incluida|plaza de aparcamiento incluida|parking incluido|incluye (?:una )?plaza de garaje|con (?:plaza de )?garaje|dispone de (?:una )?plaza de garaje|garaje y trastero|garage included|parking (?:space )?included|includes (?:a )?(?:garage|parking space))\b/.test(
+                      legalText,
+                    )
+                  ? true
+                  : null,
           anio: u,
           obraNueva: d.obraNueva,
           fase: d.fase,
@@ -1164,10 +1184,13 @@
             /ubicacion aproximada|direccion (aproximada|no disponible|oculta)|calle no disponible|zona aproximada|no muestra la direccion/.test(
               o,
             ),
-          ocupado: /\bocupad[oa]\b|okupa|sin posesion|no se puede visitar|sin visitas/.test(o),
+          ocupado:
+            /\bsin posesion\b|\b(?:piso|vivienda|inmueble|propiedad)\s+ocupad[oa]\b|\bocupad[oa]\s+(?:ilegalmente|por terceros|sin titulo)\b|\b(?:con|por)\s+okupas?\b|\bocupacion ilegal\b/.test(
+              legalText,
+            ),
           alquilado:
-            /alquilad[oa] con inquilino|con inquilino|actualmente alquilad|vendido con inquilino|inversores?\b.*rentabilidad/.test(
-              o,
+            /\balquilad[oa]\s*,?\s*con inquilin[oa]s?\b|\bactualmente\s+(?:se encuentra\s+)?alquilad[oa]\b|\b(?:se vende|vendid[oa])\s+con inquilin[oa]s?\b|\bcon inquilin[oa]s?\b|\bcontrato de arrendamiento\s+(?:vigente|en vigor)\b/.test(
+              legalText,
             ),
           nudaPropiedad: /nuda propiedad|usufructo/.test(o),
           subasta: /subasta|cesion de remate|adjudicacion judicial|credito hipotecario/.test(o),
@@ -1562,7 +1585,11 @@
                 }
               : {}),
             ...e,
-            piso: { ...e.piso, foto: e.piso.foto || t?.piso?.foto || null },
+            piso: {
+              ...e.piso,
+              garaje: e.piso.garaje ?? t?.piso?.garaje ?? null,
+              foto: e.piso.foto || t?.piso?.foto || null,
+            },
             id: t?.id ?? a ?? Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
             clave: r,
             fecha: new Date().toISOString(),
