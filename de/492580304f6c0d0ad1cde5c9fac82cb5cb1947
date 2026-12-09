@@ -1,0 +1,57 @@
+academia.html
+  s_da3e0507161cba::t_3a92e1e85ada66 1
+academia/index.html
+  s_da3e0507161cba::t_f7356b7523854a 1
+analizar.html
+  s_da3e0507161cba::t_df4a278d4257e8 1
+analizar/index.html
+  s_da3e0507161cba::t_f0a418297bf28d 1
+app.html
+  s_da3e0507161cba::t_8d90009140c7af 1
+app/index.html
+  s_da3e0507161cba::t_ee48db4e0bdd02 1
+comparar.html
+  s_da3e0507161cba::t_12dd6c3d5b1e22 1
+comparar/index.html
+  s_da3e0507161cba::t_8787964553820b 1
+mi-compra.html
+  s_da3e0507161cba::t_dab3cd2ddd948d 1
+mi-compra/index.html
+  s_da3e0507161cba::t_d358171ca8370f 1
+mis-pisos.html
+  s_da3e0507161cba::t_5a953c6d4f8375 1
+mis-pisos/index.html
+  s_da3e0507161cba::t_7f6347f0335970 1
+mis-pisos/piso/index.html
+  s_da3e0507161cba::t_33e26d2e43b1ec 1
+perfil/index.html
+  s_da3e0507161cba::t_2165e757962c5f 1
+piso.html
+  s_da3e0507161cba::t_6a1ae74b98cb64 1
+presupuesto/index.html
+  s_da3e0507161cba::t_fc068c5a87fff0 1
+tests/occupancy.test.mjs
+  s_da3e0507161cba::t_e89bedfbebb31d 71-76
+zonas.html
+  s_da3e0507161cba::t_0bee580efa6651 1
+zonas/index.html
+  s_da3e0507161cba::t_9a6f71c3140b47 1
+_next/static/chunks/9463-69bf752dff6e1617.js
+  s_da3e0507161cba::t_516f354b66b6ed 1100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "de492580304f6c0d0ad1cde5c9fac82cb5cb1947",
+  "prompts": {},
+  "sessions": {
+    "s_da3e0507161cba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21cae-0800-71d3-9671-4d19cd76d4e0",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Adriana <adrianabru@ext.inditex.com>"
+    }
+  }
+}
