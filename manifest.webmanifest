@@ -1,0 +1,30 @@
+{
+  "name": "Pisito",
+  "short_name": "Pisito",
+  "description": "Tus pisos y sus análisis",
+  "start_url": "/pisito/",
+  "scope": "/pisito/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#0b5d47",
+  "icons": [
+    {
+      "src": "/pisito/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pisito/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pisito/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
