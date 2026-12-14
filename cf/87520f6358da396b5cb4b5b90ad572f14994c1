@@ -1,0 +1,91 @@
+404.html
+  s_da3e0507161cba::t_2f3e852d5b2bcb 5
+academia.html
+  s_da3e0507161cba::t_63bf2babdc840a 1
+academia/arras/index.html
+  s_da3e0507161cba::t_cb3645fae1ff74 5,15
+academia/cuanto-puedes-pagar/index.html
+  s_da3e0507161cba::t_4579ba86b055a3 5,15
+academia/estrategia-de-busqueda/index.html
+  s_da3e0507161cba::t_325e5c6912b9c8 5,15
+academia/gastos-e-impuestos/index.html
+  s_da3e0507161cba::t_201c612a22b3e7 5,15
+academia/hipoteca/index.html
+  s_da3e0507161cba::t_0245986a3688bb 5,15
+academia/index.html
+  s_da3e0507161cba::t_404b6e5e5e79be 1
+academia/la-visita/index.html
+  s_da3e0507161cba::t_ca9deafa11ce28 5,15
+academia/negociar/index.html
+  s_da3e0507161cba::t_68d7314466505a 5,15
+academia/papeles/index.html
+  s_da3e0507161cba::t_ad491a5312a374 5,15
+academia/senales-de-chollo/index.html
+  s_da3e0507161cba::t_f41f8b4c5c34fc 5,15
+analizar.html
+  s_da3e0507161cba::t_92b1b5314a51a7 1
+analizar/index.html
+  s_da3e0507161cba::t_ebaf8b10fb32f8 1
+app.html
+  s_da3e0507161cba::t_9f2646f7a9f631 1
+app/index.html
+  s_da3e0507161cba::t_4479061bccc9f6 1
+comparar.html
+  s_da3e0507161cba::t_08f4577a6ed4fd 1
+comparar/index.html
+  s_da3e0507161cba::t_98da464dd81a4a 1
+guia-oportunidades/index.html
+  s_da3e0507161cba::t_fd589b8a42a6e7 5
+importar.html
+  s_da3e0507161cba::t_5c93b3392c9902 5,15
+importar/index.html
+  s_da3e0507161cba::t_da018b8d16b750 5,15
+index.html
+  s_da3e0507161cba::t_29a173205bde3d 5
+mi-compra.html
+  s_da3e0507161cba::t_63f012892a5e90 1
+mi-compra/arras/index.html
+  s_da3e0507161cba::t_567dd54d3b5f0a 5
+mi-compra/buscar/index.html
+  s_da3e0507161cba::t_d085a2b1556e01 5,15
+mi-compra/hipoteca/index.html
+  s_da3e0507161cba::t_5fcd4ad2fa0989 5
+mi-compra/index.html
+  s_da3e0507161cba::t_84651fdd40b219 1
+mis-pisos.html
+  s_da3e0507161cba::t_a4ceaa9bfd0ca7 1
+mis-pisos/index.html
+  s_da3e0507161cba::t_efff7c365a3ffb 1
+mis-pisos/piso/index.html
+  s_da3e0507161cba::t_768dc725da4f39 1
+perfil/index.html
+  s_da3e0507161cba::t_6e4e0692ca8020 1
+piso.html
+  s_da3e0507161cba::t_08d33a97a60eac 1
+precios/index.html
+  s_da3e0507161cba::t_b3d8588afdd7ef 5
+presupuesto/index.html
+  s_da3e0507161cba::t_8b03c8b171960f 1
+zonas.html
+  s_da3e0507161cba::t_4e4be23012c706 1
+zonas/index.html
+  s_da3e0507161cba::t_3059dc3b41c913 1
+private-ui.css
+  s_da3e0507161cba::t_443dc546c7ae6b 31-49,51-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "cf87520f6358da396b5cb4b5b90ad572f14994c1",
+  "prompts": {},
+  "sessions": {
+    "s_da3e0507161cba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21cae-0800-71d3-9671-4d19cd76d4e0",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Adriana <adrianabru@ext.inditex.com>"
+    }
+  }
+}
